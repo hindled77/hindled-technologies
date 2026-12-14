@@ -122,36 +122,171 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
           <div className="absolute inset-0 bg-[radial-gradient(1px_1px_at_20px_30px,#fff,rgba(0,0,0,0)),radial-gradient(1.5px_1.5px_at_80px_120px,#ffffff,rgba(0,0,0,0)),radial-gradient(1px_1px_at_160px_60px,#ffd599,rgba(0,0,0,0)),radial-gradient(2px_2px_at_240px_180px,#ffffff,rgba(0,0,0,0)),radial-gradient(1.5px_1.5px_at_320px_90px,#a5c4ff,rgba(0,0,0,0)),radial-gradient(1px_1px_at_420px_220px,#ffffff,rgba(0,0,0,0)),radial-gradient(2px_2px_at_560px_80px,#ffffff,rgba(0,0,0,0)),radial-gradient(1px_1px_at_680px_260px,#ffd599,rgba(0,0,0,0)),radial-gradient(1.5px_1.5px_at_800px_140px,#ffffff,rgba(0,0,0,0)),radial-gradient(1px_1px_at_950px_70px,#a5c4ff,rgba(0,0,0,0)),radial-gradient(2px_2px_at_1100px_210px,#ffffff,rgba(0,0,0,0))] bg-repeat bg-[size:360px_360px] opacity-80" />
         </motion.div>
 
-        {/* Minimal Day Ambience: Drifting Clouds & Birds (fades out with the day sky) */}
+        {/* Realistic Multi-Layered Volumetric Clouds & Drifting Birds (fades out with the day sky) */}
         <motion.div
-          className="absolute inset-0 z-[3] pointer-events-none will-change-[opacity]"
+          className="absolute inset-0 z-[3] pointer-events-none will-change-[opacity] overflow-hidden"
           style={{ opacity: daySkyOpacity }}
           aria-hidden="true"
         >
           {[
-            { top: "14%", w: 150, dur: 90, delay: -20, o: 0.85 },
-            { top: "26%", w: 100, dur: 120, delay: -70, o: 0.6 },
-            { top: "9%", w: 80, dur: 140, delay: -110, o: 0.5 },
-            { top: "5%", w: 190, dur: 110, delay: -50, o: 0.75 },
-            { top: "33%", w: 120, dur: 100, delay: -5, o: 0.55 },
-            { top: "19%", w: 70, dur: 150, delay: -90, o: 0.45 },
-            { top: "40%", w: 160, dur: 130, delay: -35, o: 0.4 },
-            { top: "11%", w: 110, dur: 95, delay: -80, o: 0.65 },
+            { top: "14%", w: 185, h: 74, dur: 90, delay: -20, o: 0.88, variant: 0 },
+            { top: "27%", w: 92, h: 34, dur: 125, delay: -70, o: 0.65, variant: 1 },
+            { top: "8%", w: 66, h: 24, dur: 145, delay: -110, o: 0.52, variant: 2 },
+            { top: "4%", w: 255, h: 92, dur: 108, delay: -50, o: 0.84, variant: 1 },
+            { top: "33%", w: 138, h: 48, dur: 100, delay: -5, o: 0.62, variant: 0 },
+            { top: "20%", w: 78, h: 30, dur: 155, delay: -90, o: 0.50, variant: 2 },
+            { top: "39%", w: 215, h: 60, dur: 130, delay: -35, o: 0.54, variant: 1 },
+            { top: "11%", w: 118, h: 46, dur: 96, delay: -80, o: 0.74, variant: 0 },
           ].map((c, i) => (
-            <motion.svg
+            <motion.div
               key={`cloud-${i}`}
-              viewBox="0 0 120 40"
-              className="absolute left-0"
-              style={{ top: c.top, width: c.w, opacity: c.o }}
+              className="absolute left-0 will-change-transform transform-gpu"
+              style={{ top: c.top, width: c.w, height: c.h, opacity: c.o }}
               initial={{ x: "-20vw" }}
               animate={{ x: "110vw" }}
               transition={{ duration: c.dur, delay: c.delay, repeat: Infinity, ease: "linear" }}
             >
-              <path
-                d="M20 34 Q6 34 8 24 Q10 15 22 17 Q26 6 40 8 Q50 0 62 8 Q76 4 82 16 Q98 14 100 26 Q102 34 90 34 Z"
-                fill="white"
+              {/* Layer 1: Soft outer vapor mist halo */}
+              <div
+                className="absolute inset-x-[4%] bottom-[6%] h-[70%] rounded-full blur-[7px]"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0.65) 0%, rgba(226,240,255,0.35) 55%, transparent 82%)",
+                }}
               />
-            </motion.svg>
+
+              {/* Layer 2: Cool 3D shadowed cloud underbelly */}
+              <div
+                className="absolute inset-x-[10%] bottom-[8%] h-[42%] rounded-full blur-[4px]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(203,225,248,0.75) 60%, rgba(168,200,235,0.45) 100%)",
+                }}
+              />
+
+              {/* Layer 3: Organic billowing cumulus domes (3 distinct silhouettes) */}
+              {c.variant === 0 && (
+                <div className="absolute inset-0 blur-[1.5px]">
+                  <div
+                    className="absolute left-[8%] bottom-[16%] w-[34%] h-[54%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 42% 35%, #ffffff 0%, rgba(244,249,255,0.92) 55%, rgba(210,229,250,0.4) 88%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute left-[24%] top-[6%] w-[40%] h-[78%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 40% 30%, #ffffff 0%, rgba(248,251,255,0.95) 52%, rgba(212,230,250,0.45) 86%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute left-[48%] top-[14%] w-[36%] h-[70%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 42% 32%, #ffffff 0%, rgba(243,248,255,0.92) 54%, rgba(208,228,248,0.4) 88%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute right-[6%] bottom-[14%] w-[30%] h-[50%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 45% 35%, rgba(255,255,255,0.95) 0%, rgba(235,244,255,0.8) 58%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute inset-x-[16%] bottom-[14%] h-[36%] rounded-full"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(248,251,255,0.9) 0%, rgba(210,229,249,0.65) 75%, transparent 100%)",
+                    }}
+                  />
+                </div>
+              )}
+
+              {c.variant === 1 && (
+                <div className="absolute inset-0 blur-[1.5px]">
+                  <div
+                    className="absolute left-[5%] bottom-[14%] w-[30%] h-[48%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 40% 35%, #ffffff 0%, rgba(240,247,255,0.88) 56%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute left-[18%] top-[14%] w-[32%] h-[68%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 42% 30%, #ffffff 0%, rgba(246,250,255,0.94) 54%, rgba(212,230,250,0.38) 88%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute left-[38%] top-[4%] w-[38%] h-[82%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 38% 28%, #ffffff 0%, rgba(250,252,255,0.96) 52%, rgba(210,229,250,0.45) 86%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute right-[10%] top-[22%] w-[32%] h-[60%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 42% 35%, rgba(255,255,255,0.95) 0%, rgba(235,244,255,0.85) 56%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute inset-x-[14%] bottom-[12%] h-[38%] rounded-full"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(248,251,255,0.9) 0%, rgba(206,227,248,0.68) 78%, transparent 100%)",
+                    }}
+                  />
+                </div>
+              )}
+
+              {c.variant === 2 && (
+                <div className="absolute inset-0 blur-[2px]">
+                  <div
+                    className="absolute left-[10%] top-[22%] w-[36%] h-[58%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 42% 34%, #ffffff 0%, rgba(242,248,255,0.9) 56%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute left-[32%] top-[8%] w-[42%] h-[74%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 40% 30%, #ffffff 0%, rgba(248,251,255,0.94) 54%, rgba(212,230,250,0.4) 88%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute right-[8%] bottom-[16%] w-[34%] h-[52%] rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 44% 36%, rgba(255,255,255,0.92) 0%, rgba(232,243,255,0.8) 58%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute inset-x-[18%] bottom-[14%] h-[34%] rounded-full"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(246,250,255,0.88) 0%, rgba(205,226,248,0.62) 80%, transparent 100%)",
+                    }}
+                  />
+                </div>
+              )}
+
+              {/* Layer 4: Bright sunlit upper rim highlight */}
+              <div
+                className="absolute left-[24%] top-[8%] w-[48%] h-[32%] rounded-full blur-[2px] opacity-85"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at 45% 35%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 60%, transparent 100%)",
+                }}
+              />
+            </motion.div>
           ))}
 
           {[
@@ -199,214 +334,214 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
         <div
           className="absolute z-[4] pointer-events-none top-[80px] sm:top-[11vh] md:top-[12vh] lg:top-[12vh] right-[28vw] sm:right-[34vw] md:right-[38vw] lg:right-[44vw] w-14 h-14 sm:w-24 sm:h-24 md:w-[100px] md:h-[100px]"
         >
-  {/* Day Mode Volumetric Conical Sunlight Beam (Spreads from Sun and distributes cleanly across the ADITI Solar Sleeve) */}
-  <motion.div
-    className="hidden sm:block absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
-    style={{ opacity: sunOpacity }}
-  >
-    {/* Outer Wide Atmospheric Solar Corona around Sun */}
-    <div
-      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full pointer-events-none"
-      style={{
-        background:
-          "radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.25) 40%, rgba(255,255,255,0.06) 65%, transparent 78%)",
-      }}
-    />
+          {/* Day Mode Volumetric Conical Sunlight Beam (Spreads from Sun and distributes cleanly across the ADITI Solar Sleeve) */}
+          <motion.div
+            className="hidden sm:block absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
+            style={{ opacity: sunOpacity }}
+          >
+            {/* Outer Wide Atmospheric Solar Corona around Sun */}
+            <div
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.25) 40%, rgba(255,255,255,0.06) 65%, transparent 78%)",
+              }}
+            />
 
-    {/* True Volumetric Conical Sunlight Fan: Apex at Sun -> Expands outward -> Strictly stops at Pole Left Face */}
-    <svg
-      className="absolute top-[35%] left-[45%] w-[26vw] sm:w-[27vw] md:w-[30vw] lg:w-[33.5vw] h-[38vh] sm:h-[40vh] md:h-[44vh] pointer-events-none mix-blend-screen overflow-hidden"
-      viewBox="0 0 500 450"
-      preserveAspectRatio="none"
-    >
-      <defs>
-        {/* Hard Right Boundary Clip to guarantee zero light spill past pole */}
-        <clipPath id="sunBeamRightCut">
-          <rect x="0" y="0" width="485" height="450" />
-        </clipPath>
+            {/* True Volumetric Conical Sunlight Fan: Apex at Sun -> Expands outward -> Strictly stops at Pole Left Face */}
+            <svg
+              className="absolute top-[35%] left-[45%] w-[26vw] sm:w-[27vw] md:w-[30vw] lg:w-[33.5vw] h-[38vh] sm:h-[40vh] md:h-[44vh] pointer-events-none mix-blend-screen overflow-hidden"
+              viewBox="0 0 500 450"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                {/* Hard Right Boundary Clip to guarantee zero light spill past pole */}
+                <clipPath id="sunBeamRightCut">
+                  <rect x="0" y="0" width="485" height="450" />
+                </clipPath>
 
-        {/* Soft Volumetric Atmosphere Blur */}
-        <filter id="sunAtmosphereBlur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="18" />
-        </filter>
+                {/* Soft Volumetric Atmosphere Blur */}
+                <filter id="sunAtmosphereBlur" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="18" />
+                </filter>
 
-        {/* Primary Sunlight Cone Feather */}
-        <filter id="sunPrimaryConeBlur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="12" />
-        </filter>
+                {/* Primary Sunlight Cone Feather */}
+                <filter id="sunPrimaryConeBlur" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="12" />
+                </filter>
 
-        {/* Core Intense Sunlight Feather */}
-        <filter id="sunCoreBlur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="6" />
-        </filter>
+                {/* Core Intense Sunlight Feather */}
+                <filter id="sunCoreBlur" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="6" />
+                </filter>
 
-        {/* Outer Broad Atmospheric Sunbeam Gradient */}
-        <linearGradient id="sunOuterAtmosphereGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
-          <stop offset="35%" stopColor="#ffffff" stopOpacity="0.22" />
-          <stop offset="68%" stopColor="#f8fbff" stopOpacity="0.08" />
-          <stop offset="90%" stopColor="#f8fbff" stopOpacity="0.02" />
-          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
-        </linearGradient>
+                {/* Outer Broad Atmospheric Sunbeam Gradient */}
+                <linearGradient id="sunOuterAtmosphereGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+                  <stop offset="35%" stopColor="#ffffff" stopOpacity="0.22" />
+                  <stop offset="68%" stopColor="#f8fbff" stopOpacity="0.08" />
+                  <stop offset="90%" stopColor="#f8fbff" stopOpacity="0.02" />
+                  <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
+                </linearGradient>
 
-        {/* Primary Volumetric Sunlight Cone Gradient */}
-        <linearGradient id="sunPrimaryConeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
-          <stop offset="14%" stopColor="#ffffff" stopOpacity="0.65" />
-          <stop offset="40%" stopColor="#ffffff" stopOpacity="0.40" />
-          <stop offset="72%" stopColor="#f8fbff" stopOpacity="0.24" />
-          <stop offset="92%" stopColor="#f8fbff" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
-        </linearGradient>
+                {/* Primary Volumetric Sunlight Cone Gradient */}
+                <linearGradient id="sunPrimaryConeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
+                  <stop offset="14%" stopColor="#ffffff" stopOpacity="0.65" />
+                  <stop offset="40%" stopColor="#ffffff" stopOpacity="0.40" />
+                  <stop offset="72%" stopColor="#f8fbff" stopOpacity="0.24" />
+                  <stop offset="92%" stopColor="#f8fbff" stopOpacity="0.08" />
+                  <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
+                </linearGradient>
 
-        {/* High-Luminosity Central Core Photon Beam */}
-        <linearGradient id="sunCoreBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
-          <stop offset="16%" stopColor="#ffffff" stopOpacity="0.70" />
-          <stop offset="46%" stopColor="#ffffff" stopOpacity="0.34" />
-          <stop offset="80%" stopColor="#f8fbff" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
+                {/* High-Luminosity Central Core Photon Beam */}
+                <linearGradient id="sunCoreBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
+                  <stop offset="16%" stopColor="#ffffff" stopOpacity="0.70" />
+                  <stop offset="46%" stopColor="#ffffff" stopOpacity="0.34" />
+                  <stop offset="80%" stopColor="#f8fbff" stopOpacity="0.14" />
+                  <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
+                </linearGradient>
+              </defs>
 
-      <g clipPath="url(#sunBeamRightCut)">
-        {/* Layer 1: Broad Soft Atmospheric Dispersion Fan */}
-        <path
-          d="M 25 15 Q 240 25 480 35 L 480 410 Q 240 250 25 80 Z"
-          fill="url(#sunOuterAtmosphereGrad)"
-          filter="url(#sunAtmosphereBlur)"
-        />
+              <g clipPath="url(#sunBeamRightCut)">
+                {/* Layer 1: Broad Soft Atmospheric Dispersion Fan */}
+                <path
+                  d="M 25 15 Q 240 25 480 35 L 480 410 Q 240 250 25 80 Z"
+                  fill="url(#sunOuterAtmosphereGrad)"
+                  filter="url(#sunAtmosphereBlur)"
+                />
 
-        {/* Layer 2: Main Volumetric Conical Sunlight Beam (Spreads from Sun and neatly covers the Solar Panel Area) */}
-        <path
-          d="M 30 25 Q 250 35 480 60 L 480 380 Q 250 230 30 65 Z"
-          fill="url(#sunPrimaryConeGrad)"
-          filter="url(#sunPrimaryConeBlur)"
-        />
+                {/* Layer 2: Main Volumetric Conical Sunlight Beam (Spreads from Sun and neatly covers the Solar Panel Area) */}
+                <path
+                  d="M 30 25 Q 250 35 480 60 L 480 380 Q 250 230 30 65 Z"
+                  fill="url(#sunPrimaryConeGrad)"
+                  filter="url(#sunPrimaryConeBlur)"
+                />
 
-        {/* Layer 3: Concentrated Core Solar Shaft */}
-        <path
-          d="M 35 35 Q 250 85 475 140 L 475 300 Q 250 190 35 55 Z"
-          fill="url(#sunCoreBeamGrad)"
-          filter="url(#sunCoreBlur)"
-        />
-      </g>
-    </svg>
-  </motion.div>
+                {/* Layer 3: Concentrated Core Solar Shaft */}
+                <path
+                  d="M 35 35 Q 250 85 475 140 L 475 300 Q 250 190 35 55 Z"
+                  fill="url(#sunCoreBeamGrad)"
+                  filter="url(#sunCoreBlur)"
+                />
+              </g>
+            </svg>
+          </motion.div>
 
-  {/* Mobile Volumetric Conical Sunbeam (Streaming down from Sun and expanding over the ADITI column) */}
-  <motion.div
-    className="sm:hidden absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
-    style={{ opacity: sunOpacity }}
-  >
-    {/* Outer Wide Atmospheric Solar Corona around Sun on mobile */}
-    <div
-      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full pointer-events-none"
-      style={{
-        background:
-          "radial-gradient(circle, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0.22) 40%, rgba(255,255,255,0.05) 65%, transparent 78%)",
-      }}
-    />
+          {/* Mobile Volumetric Conical Sunbeam (Streaming down from Sun and expanding over the ADITI column) */}
+          <motion.div
+            className="sm:hidden absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
+            style={{ opacity: sunOpacity }}
+          >
+            {/* Outer Wide Atmospheric Solar Corona around Sun on mobile */}
+            <div
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0.22) 40%, rgba(255,255,255,0.05) 65%, transparent 78%)",
+              }}
+            />
 
-    {/* Volumetric Conical Sunlight Fan: Apex at Sun -> Expands outward -> Strictly stops at Pole Left Face */}
-    <svg
-      className="absolute top-[35%] left-[40%] w-[28vw] h-[66vh] pointer-events-none mix-blend-screen overflow-hidden"
-      viewBox="0 0 300 660"
-      preserveAspectRatio="none"
-    >
-      <defs>
-        {/* Hard Right Boundary Clip to guarantee zero light spill past pole on mobile */}
-        <clipPath id="sunMobileRightCut">
-          <rect x="0" y="0" width="284" height="660" />
-        </clipPath>
+            {/* Volumetric Conical Sunlight Fan: Apex at Sun -> Expands outward -> Strictly stops at Pole Left Face */}
+            <svg
+              className="absolute top-[35%] left-[40%] w-[28vw] h-[66vh] pointer-events-none mix-blend-screen overflow-hidden"
+              viewBox="0 0 300 660"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                {/* Hard Right Boundary Clip to guarantee zero light spill past pole on mobile */}
+                <clipPath id="sunMobileRightCut">
+                  <rect x="0" y="0" width="284" height="660" />
+                </clipPath>
 
-        <filter id="sunMobileAtmosphereBlur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="14" />
-        </filter>
-        <filter id="sunMobileConeBlur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="9" />
-        </filter>
-        <filter id="sunMobileCoreBlur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="5" />
-        </filter>
+                <filter id="sunMobileAtmosphereBlur" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="14" />
+                </filter>
+                <filter id="sunMobileConeBlur" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="9" />
+                </filter>
+                <filter id="sunMobileCoreBlur" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="5" />
+                </filter>
 
-        <linearGradient id="sunMobileAtmosphereGrad" x1="0%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
-          <stop offset="35%" stopColor="#ffffff" stopOpacity="0.22" />
-          <stop offset="70%" stopColor="#f8fbff" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
-        </linearGradient>
+                <linearGradient id="sunMobileAtmosphereGrad" x1="0%" y1="0%" x2="90%" y2="100%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+                  <stop offset="35%" stopColor="#ffffff" stopOpacity="0.22" />
+                  <stop offset="70%" stopColor="#f8fbff" stopOpacity="0.08" />
+                  <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
+                </linearGradient>
 
-        <linearGradient id="sunMobileConeGrad" x1="0%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
-          <stop offset="16%" stopColor="#ffffff" stopOpacity="0.65" />
-          <stop offset="45%" stopColor="#ffffff" stopOpacity="0.38" />
-          <stop offset="78%" stopColor="#f8fbff" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
-        </linearGradient>
+                <linearGradient id="sunMobileConeGrad" x1="0%" y1="0%" x2="90%" y2="100%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
+                  <stop offset="16%" stopColor="#ffffff" stopOpacity="0.65" />
+                  <stop offset="45%" stopColor="#ffffff" stopOpacity="0.38" />
+                  <stop offset="78%" stopColor="#f8fbff" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
+                </linearGradient>
 
-        <linearGradient id="sunMobileCoreGrad" x1="0%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
-          <stop offset="18%" stopColor="#ffffff" stopOpacity="0.68" />
-          <stop offset="50%" stopColor="#ffffff" stopOpacity="0.32" />
-          <stop offset="85%" stopColor="#f8fbff" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
+                <linearGradient id="sunMobileCoreGrad" x1="0%" y1="0%" x2="90%" y2="100%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
+                  <stop offset="18%" stopColor="#ffffff" stopOpacity="0.68" />
+                  <stop offset="50%" stopColor="#ffffff" stopOpacity="0.32" />
+                  <stop offset="85%" stopColor="#f8fbff" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="#f8fbff" stopOpacity="0" />
+                </linearGradient>
+              </defs>
 
-      <g clipPath="url(#sunMobileRightCut)">
-        {/* Layer 1: Broad Soft Atmospheric Dispersion Fan */}
-        <path
-          d="M 20 15 Q 150 180 280 470 L 280 655 Q 130 320 20 60 Z"
-          fill="url(#sunMobileAtmosphereGrad)"
-          filter="url(#sunMobileAtmosphereBlur)"
-        />
+              <g clipPath="url(#sunMobileRightCut)">
+                {/* Layer 1: Broad Soft Atmospheric Dispersion Fan */}
+                <path
+                  d="M 20 15 Q 150 180 280 470 L 280 655 Q 130 320 20 60 Z"
+                  fill="url(#sunMobileAtmosphereGrad)"
+                  filter="url(#sunMobileAtmosphereBlur)"
+                />
 
-        {/* Layer 2: Main Volumetric Conical Sunlight Beam */}
-        <path
-          d="M 22 22 Q 155 190 280 495 L 280 635 Q 135 310 22 50 Z"
-          fill="url(#sunMobileConeGrad)"
-          filter="url(#sunMobileConeBlur)"
-        />
+                {/* Layer 2: Main Volumetric Conical Sunlight Beam */}
+                <path
+                  d="M 22 22 Q 155 190 280 495 L 280 635 Q 135 310 22 50 Z"
+                  fill="url(#sunMobileConeGrad)"
+                  filter="url(#sunMobileConeBlur)"
+                />
 
-        {/* Layer 3: Concentrated Core Solar Shaft */}
-        <path
-          d="M 25 28 Q 160 210 275 520 L 275 600 Q 140 290 25 42 Z"
-          fill="url(#sunMobileCoreGrad)"
-          filter="url(#sunMobileCoreBlur)"
-        />
-      </g>
-    </svg>
-  </motion.div>
+                {/* Layer 3: Concentrated Core Solar Shaft */}
+                <path
+                  d="M 25 28 Q 160 210 275 520 L 275 600 Q 140 290 25 42 Z"
+                  fill="url(#sunMobileCoreGrad)"
+                  filter="url(#sunMobileCoreBlur)"
+                />
+              </g>
+            </svg>
+          </motion.div>
 
-  {/* Sun Layer */ }
-  <motion.div
-    animate={{ scale: [1, 1.07, 1], y: [0, -3, 0] }}
-    transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-    className="absolute inset-0 rounded-full will-change-[opacity,transform]"
-    style={{
-      background: "radial-gradient(circle, #fff6c9 0%, #f4a41d 60%, rgba(244,164,29,0) 72%)",
-      opacity: sunOpacity,
-    }}
-  />
+          {/* Sun Layer */}
+          <motion.div
+            animate={{ scale: [1, 1.07, 1], y: [0, -3, 0] }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-0 rounded-full will-change-[opacity,transform]"
+            style={{
+              background: "radial-gradient(circle, #fff6c9 0%, #f4a41d 60%, rgba(244,164,29,0) 72%)",
+              opacity: sunOpacity,
+            }}
+          />
 
-  {/* Moon Layer */ }
-  <motion.div
-    className="absolute inset-0 rounded-full will-change-[opacity]"
-    style={{
-      background: "radial-gradient(circle, #ffffff 0%, #f1f5f9 28%, #94a3b8 60%, rgba(148,163,184,0) 72%)",
-      opacity: moonOpacity,
-    }}
-  >
-    {/* Soft Celestial Moonlight Aura */}
-    <motion.div
-      className="absolute inset-0 rounded-full will-change-[opacity]"
-      style={{
-        boxShadow: "0 0 28px rgba(255,255,255,0.45), 0 0 60px rgba(203,213,225,0.25)",
-        opacity: moonAuraOpacity,
-      }}
-    />
-  </motion.div>
+          {/* Moon Layer */}
+          <motion.div
+            className="absolute inset-0 rounded-full will-change-[opacity]"
+            style={{
+              background: "radial-gradient(circle, #ffffff 0%, #f1f5f9 28%, #94a3b8 60%, rgba(148,163,184,0) 72%)",
+              opacity: moonOpacity,
+            }}
+          >
+            {/* Soft Celestial Moonlight Aura */}
+            <motion.div
+              className="absolute inset-0 rounded-full will-change-[opacity]"
+              style={{
+                boxShadow: "0 0 28px rgba(255,255,255,0.45), 0 0 60px rgba(203,213,225,0.25)",
+                opacity: moonAuraOpacity,
+              }}
+            />
+          </motion.div>
         </div>
 
         {/* Ambient Ground Silhouette & Landscape Horizon */}
