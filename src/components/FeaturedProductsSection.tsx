@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   featured,
@@ -169,17 +169,67 @@ export function FeaturedProductsSection() {
     }
   }, [transitionEnabled]);
 
-  // Gentle auto-advance every 4.5 seconds
+  // ---------- Scroll-driven sideways carousel (desktop) ----------
+  // On large screens the carousel pins while the user scrolls, and vertical
+  // scroll moves the products sideways one by one.
+  const scrollTrackRef = useRef<HTMLDivElement>(null);
+  const [scrollDriven, setScrollDriven] = useState(false);
+  const [inScrollZone, setInScrollZone] = useState(false);
+
   useEffect(() => {
-    if (isPaused) return;
+    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 700px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setScrollDriven(mq.matches && !reduce.matches);
+    update();
+    mq.addEventListener("change", update);
+    reduce.addEventListener("change", update);
+    return () => {
+      mq.removeEventListener("change", update);
+      reduce.removeEventListener("change", update);
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: scrollTrackRef,
+    offset: ["start 12vh", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (!scrollDriven) return;
+    setInScrollZone(p > 0 && p < 1);
+    // Always map scroll position to a product: above the section = first product.
+    const clamped = Math.max(0, Math.min(1, p));
+    const target = Math.min(enrichedList.length - 1, Math.floor(clamped * enrichedList.length));
+    const desired = target + 1;
+    if (desired !== activeSlide) {
+      isAnimatingRef.current = false;
+      setTransitionEnabled(true);
+      setActiveSlide(desired);
+    }
+  });
+
+  // When scroll mode turns on (or on load), sync the carousel to the scroll position,
+  // so it starts from the first product whenever the user arrives at the section.
+  useEffect(() => {
+    if (!scrollDriven) return;
+    const p = Math.max(0, Math.min(1, scrollYProgress.get()));
+    const target = Math.min(enrichedList.length - 1, Math.floor(p * enrichedList.length));
+    setTransitionEnabled(false);
+    setActiveSlide(target + 1);
+  }, [scrollDriven]);
+
+  // Gentle auto-advance every 4.5 seconds (paused while scroll is driving the carousel)
+  useEffect(() => {
+    // On desktop the scroll position owns the carousel, so no auto-advance there.
+    if (isPaused || scrollDriven) return;
     const interval = setInterval(() => {
       next();
     }, 4500);
     return () => clearInterval(interval);
-  }, [isPaused, activeSlide]);
+  }, [isPaused, activeSlide, scrollDriven, inScrollZone]);
 
   return (
-    <section id="featured-products" className="relative z-10 bg-paper pt-10 pb-20 sm:pb-24 lg:pt-12 lg:pb-28 overflow-hidden">
+    <section id="featured-products" className="relative z-10 bg-paper pt-10 pb-20 sm:pb-24 lg:pt-12 lg:pb-28 overflow-x-clip">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 lg:px-10">
         
         {/* Section Header with Scroll Reveal */}
@@ -188,7 +238,7 @@ export function FeaturedProductsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10 sm:mb-14 will-change-transform transform-gpu"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-8 mb-8 sm:mb-12 lg:mb-14 will-change-transform transform-gpu"
         >
           <div>
             <motion.span
@@ -200,10 +250,10 @@ export function FeaturedProductsSection() {
             >
               — BENCHMARK HARDWARE
             </motion.span>
-            <h2 className="text-display text-ink text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] tracking-[-0.03em]">
+            <h2 className="text-display text-ink text-[1.75rem] sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] tracking-[-0.03em]">
               Featured <span className="text-signal">Products.</span>
             </h2>
-            <p className="mt-4 max-w-xl text-base sm:text-lg text-ink/85 font-medium leading-relaxed">
+            <p className="mt-3 sm:mt-4 max-w-xl text-[15px] sm:text-lg text-ink/80 font-medium leading-relaxed">
               Explore our leading solar street lights and smart poles, built for roads, campuses, parks, and large outdoor projects — powered 100% by the sun with zero electricity bills.
             </p>
           </div>
@@ -225,9 +275,15 @@ export function FeaturedProductsSection() {
           </motion.div>
         </motion.div>
 
+        {/* Scroll track: tall on desktop so the pinned carousel slides sideways as you scroll */}
+        <div
+          ref={scrollTrackRef}
+          className="relative"
+          style={scrollDriven ? { height: `${enrichedList.length * 60 + 40}vh` } : undefined}
+        >
         {/* Sliding Featured Product Showcase Card Container */}
         <div
-          className="relative"
+          className={scrollDriven ? "sticky top-[12vh]" : "relative"}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -404,6 +460,7 @@ export function FeaturedProductsSection() {
             </div>
 
           </div>
+        </div>
         </div>
 
       </div>
