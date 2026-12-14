@@ -129,163 +129,147 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
           aria-hidden="true"
         >
           {[
-            { top: "14%", w: 185, h: 74, dur: 90, delay: -20, o: 0.88, variant: 0 },
-            { top: "27%", w: 92, h: 34, dur: 125, delay: -70, o: 0.65, variant: 1 },
-            { top: "8%", w: 66, h: 24, dur: 145, delay: -110, o: 0.52, variant: 2 },
-            { top: "4%", w: 255, h: 92, dur: 108, delay: -50, o: 0.84, variant: 1 },
-            { top: "33%", w: 138, h: 48, dur: 100, delay: -5, o: 0.62, variant: 0 },
-            { top: "20%", w: 78, h: 30, dur: 155, delay: -90, o: 0.50, variant: 2 },
-            { top: "39%", w: 215, h: 60, dur: 130, delay: -35, o: 0.54, variant: 1 },
-            { top: "11%", w: 118, h: 46, dur: 96, delay: -80, o: 0.74, variant: 0 },
+            // 0: Tall left-peaked billowing cumulus
+            {
+              top: "14%", w: 185, h: 74, dur: 90, delay: -20, o: 0.88, blur: "blur-[1.5px]",
+              base: { left: "10%", right: "14%", bottom: "10%", h: "36%" },
+              puffs: [
+                { left: "6%", top: "36%", w: "34%", h: "52%", hi: "42% 32%" },
+                { left: "20%", top: "4%", w: "44%", h: "82%", hi: "38% 28%" },
+                { left: "50%", top: "24%", w: "34%", h: "62%", hi: "44% 34%" },
+                { left: "70%", top: "44%", w: "24%", h: "42%", hi: "46% 36%" },
+              ],
+            },
+            // 1: Compact twin-lobe puffball
+            {
+              top: "27%", w: 92, h: 38, dur: 125, delay: -70, o: 0.68, blur: "blur-[1.5px]",
+              base: { left: "14%", right: "14%", bottom: "12%", h: "34%" },
+              puffs: [
+                { left: "8%", top: "22%", w: "48%", h: "66%", hi: "40% 30%" },
+                { left: "44%", top: "10%", w: "46%", h: "76%", hi: "44% 32%" },
+              ],
+            },
+            // 2: High wispy cirrus streak (thin, diagonal wind-swept)
+            {
+              top: "8%", w: 110, h: 22, dur: 145, delay: -110, o: 0.52, blur: "blur-[2.5px]",
+              base: { left: "4%", right: "6%", bottom: "20%", h: "32%" },
+              puffs: [
+                { left: "0%", top: "38%", w: "38%", h: "44%", hi: "50% 40%" },
+                { left: "26%", top: "18%", w: "52%", h: "56%", hi: "45% 35%" },
+                { left: "60%", top: "8%", w: "40%", h: "48%", hi: "48% 36%" },
+              ],
+            },
+            // 3: Grand multi-dome fair-weather cumulus (tall right-center tower)
+            {
+              top: "4%", w: 255, h: 92, dur: 108, delay: -50, o: 0.86, blur: "blur-[1.5px]",
+              base: { left: "10%", right: "10%", bottom: "8%", h: "38%" },
+              puffs: [
+                { left: "4%", top: "42%", w: "26%", h: "46%", hi: "42% 34%" },
+                { left: "18%", top: "22%", w: "30%", h: "64%", hi: "40% 30%" },
+                { left: "38%", top: "2%", w: "36%", h: "86%", hi: "38% 26%" },
+                { left: "62%", top: "18%", w: "28%", h: "68%", hi: "44% 32%" },
+                { left: "78%", top: "40%", w: "20%", h: "46%", hi: "48% 36%" },
+              ],
+            },
+            // 4: Split-cluster cloudlets (two drifting puffs connected by thin vapor)
+            {
+              top: "33%", w: 148, h: 44, dur: 100, delay: -5, o: 0.64, blur: "blur-[2px]",
+              base: { left: "12%", right: "18%", bottom: "14%", h: "24%" },
+              puffs: [
+                { left: "2%", top: "14%", w: "40%", h: "72%", hi: "40% 30%" },
+                { left: "26%", top: "36%", w: "26%", h: "48%", hi: "44% 36%" },
+                { left: "58%", top: "20%", w: "36%", h: "66%", hi: "42% 32%" },
+              ],
+            },
+            // 5: Asymmetric trailing tuft (steep front, wispy tail)
+            {
+              top: "20%", w: 86, h: 32, dur: 155, delay: -90, o: 0.54, blur: "blur-[2px]",
+              base: { left: "8%", right: "12%", bottom: "12%", h: "34%" },
+              puffs: [
+                { left: "2%", top: "42%", w: "36%", h: "44%", hi: "46% 36%" },
+                { left: "28%", top: "16%", w: "44%", h: "70%", hi: "40% 30%" },
+                { left: "56%", top: "6%", w: "38%", h: "80%", hi: "38% 28%" },
+              ],
+            },
+            // 6: Long flat-bottomed stratocumulus ribbon
+            {
+              top: "39%", w: 230, h: 52, dur: 130, delay: -35, o: 0.56, blur: "blur-[2px]",
+              base: { left: "6%", right: "6%", bottom: "10%", h: "40%" },
+              puffs: [
+                { left: "4%", top: "34%", w: "28%", h: "54%", hi: "45% 36%" },
+                { left: "24%", top: "14%", w: "32%", h: "72%", hi: "42% 32%" },
+                { left: "48%", top: "22%", w: "28%", h: "64%", hi: "44% 34%" },
+                { left: "70%", top: "32%", w: "26%", h: "54%", hi: "46% 36%" },
+              ],
+            },
+            // 7: Sculpted 3-peak asymmetric cloud
+            {
+              top: "11%", w: 124, h: 50, dur: 96, delay: -80, o: 0.74, blur: "blur-[1.5px]",
+              base: { left: "12%", right: "14%", bottom: "10%", h: "36%" },
+              puffs: [
+                { left: "6%", top: "28%", w: "34%", h: "60%", hi: "40% 32%" },
+                { left: "30%", top: "4%", w: "38%", h: "84%", hi: "38% 28%" },
+                { left: "58%", top: "34%", w: "34%", h: "54%", hi: "44% 34%" },
+              ],
+            },
           ].map((c, i) => (
             <motion.div
               key={`cloud-${i}`}
               className="absolute left-0 will-change-transform transform-gpu"
               style={{ top: c.top, width: c.w, height: c.h, opacity: c.o }}
-              initial={{ x: "-20vw" }}
-              animate={{ x: "110vw" }}
+              initial={{ x: "-22vw" }}
+              animate={{ x: "112vw" }}
               transition={{ duration: c.dur, delay: c.delay, repeat: Infinity, ease: "linear" }}
             >
               {/* Layer 1: Soft outer vapor mist halo */}
               <div
-                className="absolute inset-x-[4%] bottom-[6%] h-[70%] rounded-full blur-[7px]"
+                className="absolute inset-x-[2%] bottom-[4%] h-[72%] rounded-full blur-[7px]"
                 style={{
                   background:
-                    "radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0.65) 0%, rgba(226,240,255,0.35) 55%, transparent 82%)",
+                    "radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0.62) 0%, rgba(226,240,255,0.32) 55%, transparent 82%)",
                 }}
               />
 
               {/* Layer 2: Cool 3D shadowed cloud underbelly */}
               <div
-                className="absolute inset-x-[10%] bottom-[8%] h-[42%] rounded-full blur-[4px]"
+                className="absolute rounded-full blur-[4px]"
                 style={{
+                  left: c.base.left,
+                  right: c.base.right,
+                  bottom: c.base.bottom,
+                  height: c.base.h,
                   background:
                     "linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(203,225,248,0.75) 60%, rgba(168,200,235,0.45) 100%)",
                 }}
               />
 
-              {/* Layer 3: Organic billowing cumulus domes (3 distinct silhouettes) */}
-              {c.variant === 0 && (
-                <div className="absolute inset-0 blur-[1.5px]">
+              {/* Layer 3: Unique billowing puffs for this cloud */}
+              <div className={`absolute inset-0 ${c.blur}`}>
+                {c.puffs.map((p, pIdx) => (
                   <div
-                    className="absolute left-[8%] bottom-[16%] w-[34%] h-[54%] rounded-full"
+                    key={pIdx}
+                    className="absolute rounded-full"
                     style={{
-                      background:
-                        "radial-gradient(circle at 42% 35%, #ffffff 0%, rgba(244,249,255,0.92) 55%, rgba(210,229,250,0.4) 88%, transparent 100%)",
+                      left: p.left,
+                      top: p.top,
+                      width: p.w,
+                      height: p.h,
+                      background: `radial-gradient(circle at ${p.hi}, #ffffff 0%, rgba(245,250,255,0.94) 54%, rgba(210,229,250,0.42) 86%, transparent 100%)`,
                     }}
                   />
-                  <div
-                    className="absolute left-[24%] top-[6%] w-[40%] h-[78%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 40% 30%, #ffffff 0%, rgba(248,251,255,0.95) 52%, rgba(212,230,250,0.45) 86%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute left-[48%] top-[14%] w-[36%] h-[70%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 42% 32%, #ffffff 0%, rgba(243,248,255,0.92) 54%, rgba(208,228,248,0.4) 88%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute right-[6%] bottom-[14%] w-[30%] h-[50%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 45% 35%, rgba(255,255,255,0.95) 0%, rgba(235,244,255,0.8) 58%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute inset-x-[16%] bottom-[14%] h-[36%] rounded-full"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(248,251,255,0.9) 0%, rgba(210,229,249,0.65) 75%, transparent 100%)",
-                    }}
-                  />
-                </div>
-              )}
-
-              {c.variant === 1 && (
-                <div className="absolute inset-0 blur-[1.5px]">
-                  <div
-                    className="absolute left-[5%] bottom-[14%] w-[30%] h-[48%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 40% 35%, #ffffff 0%, rgba(240,247,255,0.88) 56%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute left-[18%] top-[14%] w-[32%] h-[68%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 42% 30%, #ffffff 0%, rgba(246,250,255,0.94) 54%, rgba(212,230,250,0.38) 88%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute left-[38%] top-[4%] w-[38%] h-[82%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 38% 28%, #ffffff 0%, rgba(250,252,255,0.96) 52%, rgba(210,229,250,0.45) 86%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute right-[10%] top-[22%] w-[32%] h-[60%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 42% 35%, rgba(255,255,255,0.95) 0%, rgba(235,244,255,0.85) 56%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute inset-x-[14%] bottom-[12%] h-[38%] rounded-full"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(248,251,255,0.9) 0%, rgba(206,227,248,0.68) 78%, transparent 100%)",
-                    }}
-                  />
-                </div>
-              )}
-
-              {c.variant === 2 && (
-                <div className="absolute inset-0 blur-[2px]">
-                  <div
-                    className="absolute left-[10%] top-[22%] w-[36%] h-[58%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 42% 34%, #ffffff 0%, rgba(242,248,255,0.9) 56%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute left-[32%] top-[8%] w-[42%] h-[74%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 40% 30%, #ffffff 0%, rgba(248,251,255,0.94) 54%, rgba(212,230,250,0.4) 88%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute right-[8%] bottom-[16%] w-[34%] h-[52%] rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 44% 36%, rgba(255,255,255,0.92) 0%, rgba(232,243,255,0.8) 58%, transparent 100%)",
-                    }}
-                  />
-                  <div
-                    className="absolute inset-x-[18%] bottom-[14%] h-[34%] rounded-full"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(246,250,255,0.88) 0%, rgba(205,226,248,0.62) 80%, transparent 100%)",
-                    }}
-                  />
-                </div>
-              )}
-
-              {/* Layer 4: Bright sunlit upper rim highlight */}
-              <div
-                className="absolute left-[24%] top-[8%] w-[48%] h-[32%] rounded-full blur-[2px] opacity-85"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at 45% 35%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 60%, transparent 100%)",
-                }}
-              />
+                ))}
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    left: c.base.left,
+                    right: c.base.right,
+                    bottom: c.base.bottom,
+                    height: c.base.h,
+                    background:
+                      "linear-gradient(180deg, rgba(248,251,255,0.9) 0%, rgba(210,229,249,0.65) 75%, transparent 100%)",
+                  }}
+                />
+              </div>
             </motion.div>
           ))}
 
