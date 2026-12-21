@@ -2,6 +2,8 @@ import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useSpring, useTransform, MotionValue } from "framer-motion";
 import { Zap } from "lucide-react";
 import { useContactDrawer } from "./ContactDrawer";
+import cloudCumulus1 from "../assets/cloud-cumulus-1.png";
+import cloudCumulus2 from "../assets/cloud-cumulus-2.png";
 
 interface HeroSolarLightProps {
   isReady?: boolean;
@@ -129,185 +131,74 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
           aria-hidden="true"
         >
           {[
-            // 0: Tall left-peaked billowing cumulus
-            {
-              top: "14%", w: 185, h: 74, dur: 90, delay: -20, o: 0.88, blur: "blur-[1.5px]",
-              base: { left: "10%", right: "14%", bottom: "10%", h: "36%" },
-              puffs: [
-                { left: "6%", top: "36%", w: "34%", h: "52%", hi: "42% 32%" },
-                { left: "20%", top: "4%", w: "44%", h: "82%", hi: "38% 28%" },
-                { left: "50%", top: "24%", w: "34%", h: "62%", hi: "44% 34%" },
-                { left: "70%", top: "44%", w: "24%", h: "42%", hi: "46% 36%" },
-              ],
-            },
-            // 1: Compact twin-lobe puffball
-            {
-              top: "27%", w: 92, h: 38, dur: 125, delay: -70, o: 0.68, blur: "blur-[1.5px]",
-              base: { left: "14%", right: "14%", bottom: "12%", h: "34%" },
-              puffs: [
-                { left: "8%", top: "22%", w: "48%", h: "66%", hi: "40% 30%" },
-                { left: "44%", top: "10%", w: "46%", h: "76%", hi: "44% 32%" },
-              ],
-            },
-            // 2: High wispy cirrus streak (thin, diagonal wind-swept)
-            {
-              top: "8%", w: 110, h: 22, dur: 145, delay: -110, o: 0.52, blur: "blur-[2.5px]",
-              base: { left: "4%", right: "6%", bottom: "20%", h: "32%" },
-              puffs: [
-                { left: "0%", top: "38%", w: "38%", h: "44%", hi: "50% 40%" },
-                { left: "26%", top: "18%", w: "52%", h: "56%", hi: "45% 35%" },
-                { left: "60%", top: "8%", w: "40%", h: "48%", hi: "48% 36%" },
-              ],
-            },
-            // 3: Grand multi-dome fair-weather cumulus (tall right-center tower)
-            {
-              top: "4%", w: 255, h: 92, dur: 108, delay: -50, o: 0.86, blur: "blur-[1.5px]",
-              base: { left: "10%", right: "10%", bottom: "8%", h: "38%" },
-              puffs: [
-                { left: "4%", top: "42%", w: "26%", h: "46%", hi: "42% 34%" },
-                { left: "18%", top: "22%", w: "30%", h: "64%", hi: "40% 30%" },
-                { left: "38%", top: "2%", w: "36%", h: "86%", hi: "38% 26%" },
-                { left: "62%", top: "18%", w: "28%", h: "68%", hi: "44% 32%" },
-                { left: "78%", top: "40%", w: "20%", h: "46%", hi: "48% 36%" },
-              ],
-            },
-            // 4: Split-cluster cloudlets (two drifting puffs connected by thin vapor)
-            {
-              top: "33%", w: 148, h: 44, dur: 100, delay: -5, o: 0.64, blur: "blur-[2px]",
-              base: { left: "12%", right: "18%", bottom: "14%", h: "24%" },
-              puffs: [
-                { left: "2%", top: "14%", w: "40%", h: "72%", hi: "40% 30%" },
-                { left: "26%", top: "36%", w: "26%", h: "48%", hi: "44% 36%" },
-                { left: "58%", top: "20%", w: "36%", h: "66%", hi: "42% 32%" },
-              ],
-            },
-            // 5: Asymmetric trailing tuft (steep front, wispy tail)
-            {
-              top: "20%", w: 86, h: 32, dur: 155, delay: -90, o: 0.54, blur: "blur-[2px]",
-              base: { left: "8%", right: "12%", bottom: "12%", h: "34%" },
-              puffs: [
-                { left: "2%", top: "42%", w: "36%", h: "44%", hi: "46% 36%" },
-                { left: "28%", top: "16%", w: "44%", h: "70%", hi: "40% 30%" },
-                { left: "56%", top: "6%", w: "38%", h: "80%", hi: "38% 28%" },
-              ],
-            },
-            // 6: Long flat-bottomed stratocumulus ribbon
-            {
-              top: "39%", w: 230, h: 52, dur: 130, delay: -35, o: 0.56, blur: "blur-[2px]",
-              base: { left: "6%", right: "6%", bottom: "10%", h: "40%" },
-              puffs: [
-                { left: "4%", top: "34%", w: "28%", h: "54%", hi: "45% 36%" },
-                { left: "24%", top: "14%", w: "32%", h: "72%", hi: "42% 32%" },
-                { left: "48%", top: "22%", w: "28%", h: "64%", hi: "44% 34%" },
-                { left: "70%", top: "32%", w: "26%", h: "54%", hi: "46% 36%" },
-              ],
-            },
-            // 7: Sculpted 3-peak asymmetric cloud
-            {
-              top: "11%", w: 124, h: 50, dur: 96, delay: -80, o: 0.74, blur: "blur-[1.5px]",
-              base: { left: "12%", right: "14%", bottom: "10%", h: "36%" },
-              puffs: [
-                { left: "6%", top: "28%", w: "34%", h: "60%", hi: "40% 32%" },
-                { left: "30%", top: "4%", w: "38%", h: "84%", hi: "38% 28%" },
-                { left: "58%", top: "34%", w: "34%", h: "54%", hi: "44% 34%" },
-              ],
-            },
+            { src: cloudCumulus1, top: "2%", w: 460, dur: 68, delay: -15, o: 0.94, flip: false },
+            { src: cloudCumulus2, top: "6%", w: 380, dur: 86, delay: -48, o: 0.84, flip: false },
+            { src: cloudCumulus1, top: "14%", w: 360, dur: 62, delay: -32, o: 0.92, flip: true },
+            { src: cloudCumulus2, top: "18%", w: 310, dur: 94, delay: -72, o: 0.78, flip: true },
+            { src: cloudCumulus1, top: "24%", w: 420, dur: 74, delay: -54, o: 0.88, flip: false },
+            { src: cloudCumulus2, top: "28%", w: 340, dur: 80, delay: -10, o: 0.82, flip: false },
+            { src: cloudCumulus1, top: "34%", w: 480, dur: 84, delay: -24, o: 0.85, flip: true },
+            { src: cloudCumulus2, top: "38%", w: 360, dur: 70, delay: -40, o: 0.76, flip: true },
           ].map((c, i) => (
-            <motion.div
+            <motion.img
               key={`cloud-${i}`}
-              className="absolute left-0 will-change-transform transform-gpu"
-              style={{ top: c.top, width: c.w, height: c.h, opacity: c.o }}
-              initial={{ x: "-22vw" }}
-              animate={{ x: "112vw" }}
+              src={c.src}
+              alt=""
+              draggable={false}
+              className="absolute left-0 h-auto select-none pointer-events-none will-change-transform transform-gpu"
+              style={{
+                top: c.top,
+                width: c.w,
+                opacity: c.o,
+                transform: c.flip ? "scaleX(-1)" : undefined,
+              }}
+              initial={{ x: "-32vw" }}
+              animate={{ x: "115vw" }}
               transition={{ duration: c.dur, delay: c.delay, repeat: Infinity, ease: "linear" }}
-            >
-              {/* Layer 1: Soft outer vapor mist halo */}
-              <div
-                className="absolute inset-x-[2%] bottom-[4%] h-[72%] rounded-full blur-[7px]"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0.62) 0%, rgba(226,240,255,0.32) 55%, transparent 82%)",
-                }}
-              />
-
-              {/* Layer 2: Cool 3D shadowed cloud underbelly */}
-              <div
-                className="absolute rounded-full blur-[4px]"
-                style={{
-                  left: c.base.left,
-                  right: c.base.right,
-                  bottom: c.base.bottom,
-                  height: c.base.h,
-                  background:
-                    "linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(203,225,248,0.75) 60%, rgba(168,200,235,0.45) 100%)",
-                }}
-              />
-
-              {/* Layer 3: Unique billowing puffs for this cloud */}
-              <div className={`absolute inset-0 ${c.blur}`}>
-                {c.puffs.map((p, pIdx) => (
-                  <div
-                    key={pIdx}
-                    className="absolute rounded-full"
-                    style={{
-                      left: p.left,
-                      top: p.top,
-                      width: p.w,
-                      height: p.h,
-                      background: `radial-gradient(circle at ${p.hi}, #ffffff 0%, rgba(245,250,255,0.94) 54%, rgba(210,229,250,0.42) 86%, transparent 100%)`,
-                    }}
-                  />
-                ))}
-                <div
-                  className="absolute rounded-full"
-                  style={{
-                    left: c.base.left,
-                    right: c.base.right,
-                    bottom: c.base.bottom,
-                    height: c.base.h,
-                    background:
-                      "linear-gradient(180deg, rgba(248,251,255,0.9) 0%, rgba(210,229,249,0.65) 75%, transparent 100%)",
-                  }}
-                />
-              </div>
-            </motion.div>
+            />
           ))}
 
           {[
-            { top: "20%", dur: 38, delay: -5, s: 1 },
-            { top: "23%", dur: 38, delay: -6.2, s: 0.75 },
-            { top: "18%", dur: 38, delay: -7.1, s: 0.85 },
-            { top: "17%", dur: 46, delay: -28, s: 0.65 },
-            { top: "28%", dur: 42, delay: -18, s: 0.9 },
-            { top: "30%", dur: 42, delay: -19.3, s: 0.7 },
-            { top: "12%", dur: 52, delay: -40, s: 0.55 },
-            { top: "14%", dur: 52, delay: -41.4, s: 0.5 },
-            { top: "35%", dur: 34, delay: -12, s: 0.8 },
+            { top: "19%", dur: 26, delay: -4, s: 1.2, o: 0.76, flap: 0.85 },
+            { top: "21.5%", dur: 26, delay: -5.0, s: 0.95, o: 0.68, flap: 0.92 },
+            { top: "17%", dur: 26, delay: -5.8, s: 1.05, o: 0.72, flap: 0.88 },
+            { top: "20%", dur: 26, delay: -6.9, s: 0.85, o: 0.62, flap: 0.95 },
+            { top: "16%", dur: 32, delay: -19, s: 0.8, o: 0.56, flap: 1.0 },
+            { top: "18%", dur: 32, delay: -20.1, s: 0.7, o: 0.5, flap: 1.05 },
+            { top: "27%", dur: 29, delay: -12, s: 1.1, o: 0.74, flap: 0.82 },
+            { top: "29.5%", dur: 29, delay: -13.1, s: 0.9, o: 0.65, flap: 0.9 },
+            { top: "31.5%", dur: 29, delay: -14.2, s: 0.75, o: 0.55, flap: 0.96 },
+            { top: "11%", dur: 36, delay: -27, s: 0.7, o: 0.48, flap: 1.08 },
+            { top: "13%", dur: 36, delay: -28.2, s: 0.62, o: 0.44, flap: 1.12 },
+            { top: "34%", dur: 23, delay: -8, s: 1.05, o: 0.72, flap: 0.8 },
+            { top: "36%", dur: 23, delay: -9.1, s: 0.85, o: 0.64, flap: 0.86 },
+            { top: "9%", dur: 34, delay: -17, s: 0.75, o: 0.5, flap: 1.02 },
+            { top: "24%", dur: 27, delay: -21, s: 0.95, o: 0.68, flap: 0.88 },
+            { top: "14%", dur: 30, delay: -10, s: 0.65, o: 0.46, flap: 1.04 },
           ].map((b, i) => (
             <motion.div
               key={`bird-${i}`}
-              className="absolute left-0"
+              className="absolute left-0 will-change-transform transform-gpu"
               style={{ top: b.top }}
               initial={{ x: "-5vw" }}
-              animate={{ x: "105vw", y: [0, -12, 4, -6, 0] }}
+              animate={{ x: "105vw", y: [0, -10, 3, -6, 0] }}
               transition={{
                 x: { duration: b.dur, delay: b.delay, repeat: Infinity, ease: "linear" },
-                y: { duration: 9, repeat: Infinity, ease: "easeInOut" },
+                y: { duration: 7.5, repeat: Infinity, ease: "easeInOut" },
               }}
             >
               <motion.svg
-                viewBox="0 0 24 10"
-                width={18 * b.s}
-                height={8 * b.s}
-                animate={{ scaleY: [1, 0.35, 1] }}
-                transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
+                viewBox="0 0 40 20"
+                width={30 * b.s}
+                height={15 * b.s}
+                style={{ opacity: b.o }}
+                animate={{ scaleY: [1, 0.25, 0.9, 1, 0.82, 1] }}
+                transition={{ duration: b.flap, repeat: Infinity, ease: "easeInOut", delay: i * 0.22 }}
               >
+                {/* Realistic swept-wing bird silhouette with tapered wingtips, body, and tail */}
                 <path
-                  d="M1 6 Q6 1 12 6 Q18 1 23 6"
-                  fill="none"
-                  stroke="rgba(15,30,60,0.55)"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
+                  d="M20 11.5 C16 7.5, 9.5 4.2, 1.5 6.5 C6.5 7.2, 12.5 9.2, 17.5 12.8 L15.5 15.2 L20 13.8 L24.5 15.2 L22.5 12.8 C27.5 9.2, 33.5 7.2, 38.5 6.5 C30.5 4.2, 24 7.5, 20 11.5 Z"
+                  fill="rgba(14, 28, 52, 0.9)"
                 />
               </motion.svg>
             </motion.div>
@@ -784,7 +675,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
               transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="mt-3 sm:mt-6 max-w-[92vw] sm:max-w-2xl text-[13.5px] sm:text-lg md:text-xl text-white/95 font-medium leading-[1.48] sm:leading-relaxed drop-shadow-md"
             >
-              Make the shift from energy efficiency to complete energy independence — our company range of solar street light, architectural smart poles, and off-grid roadway lighting operates <strong className="font-bold text-white underline decoration-[#10B981] decoration-2 underline-offset-4">100% on solar power</strong>, eliminating electricity bills for modern infrastructure.
+              Make the shift from energy efficiency to complete energy independence â€” our company range of solar street light, architectural smart poles, and off-grid roadway lighting operates <strong className="font-bold text-white underline decoration-[#10B981] decoration-2 underline-offset-4">100% on solar power</strong>, eliminating electricity bills for modern infrastructure.
             </motion.p>
 
             {/* Action Buttons (Original Text & Responsive Sizing) */}
@@ -799,7 +690,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
                 className="rounded-full border border-white/35 hover:border-white bg-black/75 hover:bg-black/90 backdrop-blur-md text-white font-bold uppercase tracking-wider sm:tracking-widest px-5 sm:px-8 py-2.5 sm:py-4 text-[10.5px] sm:text-xs shadow-2xl cursor-pointer inline-flex items-center justify-center gap-2 group transition-all text-center whitespace-nowrap"
               >
                 <span>Explore Featured Products</span>
-                <span className="transition-transform group-hover:translate-x-1">→</span>
+                <span className="transition-transform group-hover:translate-x-1">â†’</span>
               </a>
 
               <button
