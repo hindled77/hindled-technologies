@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="bg-ink text-paper pt-24 pb-8 md:pt-32 md:pb-12 mt-10 sm:mt-12 rounded-t-[40px] md:rounded-t-[80px] overflow-hidden">
       <div className="mx-auto flex max-w-[1600px] flex-col px-6 lg:px-10">
-        
+
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 pb-16 md:pb-24 border-b border-paper/10">
           {/* Brand Column */}
           <div className="md:col-span-4 lg:col-span-4 flex flex-col items-start">
@@ -20,7 +20,7 @@ export function Footer() {
               />
             </Link>
             <p className="max-w-sm text-paper/85 text-base leading-relaxed font-normal">
-              Engineering instruments that shape photons into architecture. 
+              Engineering instruments that shape photons into architecture.
               Precision solar smart poles, stadium floodlighting, and turnkey infrastructure solutions operating 100% without electricity.
             </p>
 
@@ -109,7 +109,6 @@ export function Footer() {
               </div>
 
               <div className="pt-2 space-y-2">
-                <p className="text-xs text-paper/60">Anitya Kumar Rai, <span className="text-paper/40">Managing Director</span></p>
                 <div className="flex items-center gap-2">
                   <Mail className="w-3.5 h-3.5 text-signal" />
                   <a href="mailto:hindled77@gmail.com" className="hover:text-signal transition-colors font-mono text-xs">
@@ -138,7 +137,7 @@ export function Footer() {
 
         {/* Huge Bottom Typography */}
         <div className="w-full flex items-center justify-center py-8 md:py-12 pointer-events-none">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 0.15, y: 0 }}
             viewport={{ once: false, amount: 0.1 }}
