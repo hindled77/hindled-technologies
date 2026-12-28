@@ -186,7 +186,7 @@ export function SolarArchitectureAnimation() {
   return (
     <section ref={containerRef} id="solar-anatomy" className="relative z-0 bg-paper pt-12 sm:pt-20 lg:pt-32 pb-8 sm:pb-8 lg:pb-12 overflow-x-clip">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-
+        
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -201,11 +201,11 @@ export function SolarArchitectureAnimation() {
               SOLAR ANATOMY
             </span>
           </div>
-
+          
           <h2 className="text-display text-ink text-[1.75rem] sm:text-4xl lg:text-5xl leading-[1.04] tracking-[-0.04em] font-bold">
             Engineered from the <span className="text-signal">inside out.</span>
           </h2>
-
+          
           <p className="mt-3 sm:mt-4 text-[15px] sm:text-lg text-ink/80 font-medium leading-relaxed">
             Scroll to explore how each layer works together to harvest sunlight, store clean energy, and deliver dependable all-night illumination.
           </p>
