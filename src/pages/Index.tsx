@@ -415,9 +415,9 @@ function Stats() {
             transition={{ delay: i * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="min-w-0 will-change-transform transform-gpu"
           >
-            <div className="text-display flex flex-wrap items-baseline gap-1.5 sm:gap-2 text-ink font-bold min-w-0">
-              <span className="text-[2rem] sm:text-5xl lg:text-7xl leading-none">{s.v}</span>
-              <span className="text-mono text-signal text-[10px] sm:text-xs md:text-sm font-bold">{s.u}</span>
+            <div className="text-display flex flex-nowrap items-baseline gap-1.5 sm:gap-2 text-ink font-bold min-w-0 whitespace-nowrap">
+              <span className="text-[2rem] sm:text-4xl lg:text-[2.75rem] xl:text-6xl 2xl:text-7xl leading-none">{s.v}</span>
+              <span className="text-mono text-signal text-[10px] sm:text-xs xl:text-sm font-bold">{s.u}</span>
             </div>
             <motion.div
               initial={{ scaleX: 0 }}
