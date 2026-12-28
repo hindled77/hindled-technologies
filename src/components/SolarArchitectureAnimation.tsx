@@ -92,7 +92,7 @@ function StackingCard({ layer, index, total }: StackingCardProps) {
   return (
     <div
       ref={cardRef}
-      className={`w-full sticky top-[var(--card-top-mobile)] sm:top-[var(--card-top)] ${index === total - 1 ? "min-h-[420px] sm:min-h-[520px] pb-6 mb-0" : "h-[66vh] sm:h-[72vh]"}`}
+      className={`w-full sticky top-[var(--card-top-mobile)] sm:top-[var(--card-top)] ${index === total - 1 ? "min-h-[420px] sm:min-h-[520px] pb-6 mb-0" : "h-[62vh] sm:h-[72vh] sm:portrait:h-[46vh] lg:portrait:h-[44vh]"}`}
       style={{
         ["--card-top-mobile" as any]: `calc(5.5rem + ${index * 16}px)`,
         ["--card-top" as any]: `calc(5.5rem + ${index * 26}px)`,
@@ -103,15 +103,15 @@ function StackingCard({ layer, index, total }: StackingCardProps) {
         style={{ scale: stackScale, opacity: stackOpacity }}
         className="w-full relative rounded-[28px] sm:rounded-[44px] bg-white border border-ink/10 p-5 sm:p-12 lg:p-14 shadow-[0_-6px_25px_rgba(0,0,0,0.03),_0_25px_60px_rgba(0,0,0,0.08)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.12)] transition-shadow overflow-hidden group origin-top will-change-transform transform-gpu"
       >
-        {/* Lightweight static glow on mobile for 60fps touch scroll; animated bloom on sm+ */}
+        {/* Lightweight static glow on mobile/tablet for smooth touch scroll; animated bloom on desktop */}
         <div
-          className="sm:hidden absolute -right-16 -top-16 w-48 h-48 rounded-full opacity-15 blur-2xl pointer-events-none"
+          className="lg:hidden absolute -right-16 -top-16 w-56 h-56 rounded-full opacity-15 blur-3xl pointer-events-none"
           style={{ background: layer.color }}
         />
         <motion.div
           animate={{ scale: [1, 1.12, 1], opacity: [0.18, 0.28, 0.18] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden sm:block absolute -right-20 -top-20 w-80 h-80 rounded-full blur-[110px] pointer-events-none"
+          className="hidden lg:block absolute -right-20 -top-20 w-80 h-80 rounded-full blur-[110px] pointer-events-none"
           style={{ background: layer.color }}
         />
 
@@ -186,7 +186,7 @@ export function SolarArchitectureAnimation() {
   return (
     <section ref={containerRef} id="solar-anatomy" className="relative z-0 bg-paper pt-12 sm:pt-20 lg:pt-32 pb-8 sm:pb-8 lg:pb-12 overflow-x-clip">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        
+
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -201,11 +201,11 @@ export function SolarArchitectureAnimation() {
               SOLAR ANATOMY
             </span>
           </div>
-          
+
           <h2 className="text-display text-ink text-[1.75rem] sm:text-4xl lg:text-5xl leading-[1.04] tracking-[-0.04em] font-bold">
             Engineered from the <span className="text-signal">inside out.</span>
           </h2>
-          
+
           <p className="mt-3 sm:mt-4 text-[15px] sm:text-lg text-ink/80 font-medium leading-relaxed">
             Scroll to explore how each layer works together to harvest sunlight, store clean energy, and deliver dependable all-night illumination.
           </p>

@@ -83,8 +83,8 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
       id="hero"
       className="relative w-full h-[220vh] sm:h-[220vh] md:h-[240vh] bg-[#071538] touch-pan-y"
     >
-      {/* Sticky Fullscreen Cinematic Hero Stage */}
-      <div className="sticky top-0 h-[100svh] sm:h-[100dvh] w-full overflow-hidden flex flex-col justify-center select-none bg-[#071538] transform-gpu">
+      {/* Sticky Fullscreen Cinematic Hero Stage (100svh avoids iPad/mobile Safari toolbar resize jump) */}
+      <div className="sticky top-0 h-[100svh] lg:landscape:h-[100dvh] w-full overflow-hidden flex flex-col justify-center select-none bg-[#071538] transform-gpu">
 
         {/* ============================================================ 3 GPU-ACCELERATED SKY LAYERS (0 REFLOWS / 120FPS MOBILE PERFORMANCE) */}
 
@@ -95,7 +95,16 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
             opacity: daySkyOpacity,
             background: "linear-gradient(180deg, #0082c3 0%, #0098db 38%, #3bb8ed 72%, #82d7fa 100%)",
           }}
-        />
+        >
+          {/* Subtle contrast scrim behind hero copy so white text stays crisp over drifting clouds */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(ellipse 85% 65% at 22% 38%, rgba(0, 72, 128, 0.34) 0%, rgba(0, 88, 150, 0.16) 52%, transparent 80%)",
+            }}
+          />
+        </motion.div>
 
         {/* Layer 2: Golden Sunset & Twilight Sky */}
         <motion.div
@@ -207,11 +216,11 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
 
         {/* ============================================================ CELESTIAL ORB (SUN & MOON POSITIONED TO THE LEFT) */}
         <div
-          className="absolute z-[4] pointer-events-none top-[80px] sm:top-[11vh] md:top-[12vh] lg:top-[12vh] right-[28vw] sm:right-[34vw] md:right-[38vw] lg:right-[44vw] w-14 h-14 sm:w-24 sm:h-24 md:w-[100px] md:h-[100px]"
+          className="absolute z-[4] pointer-events-none top-[78px] right-[24vw] sm:top-[11vh] sm:right-[34vw] md:top-[12vh] md:right-[38vw] lg:top-[12vh] lg:right-[44vw] portrait:top-[78px] portrait:right-[24vw] sm:portrait:top-[10vh] sm:portrait:right-[26vw] md:portrait:top-[10vh] md:portrait:right-[26vw] lg:portrait:top-[9vh] lg:portrait:right-[26vw] w-14 h-14 sm:w-24 sm:h-24 md:w-[100px] md:h-[100px]"
         >
-          {/* Day Mode Volumetric Conical Sunlight Beam (Spreads from Sun and distributes cleanly across the ADITI Solar Sleeve) */}
+          {/* Day Mode Volumetric Conical Sunlight Beam (Desktop / Landscape) */}
           <motion.div
-            className="hidden sm:block sm:portrait:hidden absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
+            className="hidden sm:landscape:block absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
             style={{ opacity: sunOpacity }}
           >
             {/* Outer Wide Atmospheric Solar Corona around Sun */}
@@ -304,23 +313,23 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
             </svg>
           </motion.div>
 
-          {/* Mobile Volumetric Conical Sunbeam (Streaming down from Sun and expanding over the ADITI column) */}
+          {/* Mobile & Tablet Portrait Volumetric Conical Sunbeam (Streaming down from Sun onto ADITI solar column) */}
           <motion.div
-            className="sm:hidden sm:portrait:block absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
+            className="block sm:landscape:hidden absolute inset-0 pointer-events-none mix-blend-screen will-change-[opacity]"
             style={{ opacity: sunOpacity }}
           >
-            {/* Outer Wide Atmospheric Solar Corona around Sun on mobile */}
+            {/* Outer Wide Atmospheric Solar Corona around Sun */}
             <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:portrait:w-44 sm:portrait:h-44 rounded-full pointer-events-none"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:portrait:w-40 sm:portrait:h-40 lg:portrait:w-48 lg:portrait:h-48 rounded-full pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0.22) 40%, rgba(255,255,255,0.05) 65%, transparent 78%)",
+                  "radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.20) 40%, rgba(255,255,255,0.04) 65%, transparent 78%)",
               }}
             />
 
-            {/* Volumetric Conical Sunlight Fan: Apex at Sun -> Expands outward -> Strictly stops at Pole Left Face */}
+            {/* Volumetric Conical Sunlight Fan: Apex at Sun -> Expands downward -> Strictly stops at Pole Left Face */}
             <svg
-              className="absolute top-[35%] left-[40%] w-[28vw] h-[66vh] sm:portrait:w-[24vw] sm:portrait:h-[58vh] pointer-events-none mix-blend-screen overflow-hidden"
+              className="absolute top-[42%] left-[42%] w-[16vw] h-[64vh] sm:portrait:w-[15vw] sm:portrait:h-[62vh] md:portrait:w-[14vw] md:portrait:h-[62vh] lg:portrait:w-[12vw] lg:portrait:h-[62vh] pointer-events-none mix-blend-screen overflow-hidden"
               viewBox="0 0 300 660"
               preserveAspectRatio="none"
             >
@@ -441,7 +450,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
         </div>
 
         {/* ============================================================ ADITI SOLAR SMART POLE */}
-        <div className="absolute right-[-4vw] sm:right-[1.5vw] md:right-[3vw] lg:right-[4vw] sm:portrait:right-[2vw] bottom-0 z-10 h-[42vh] sm:h-[70vh] md:h-[82vh] lg:h-[86vh] sm:portrait:h-[50vh] pointer-events-none flex items-end justify-center select-none transform-gpu">
+        <div className="absolute right-[-4vw] bottom-0 z-10 h-[42vh] sm:right-[1.5vw] sm:h-[70vh] md:right-[3vw] md:h-[82vh] lg:right-[4vw] lg:h-[86vh] portrait:right-[-3vw] portrait:h-[42vh] sm:portrait:right-[1vw] sm:portrait:h-[48vh] lg:portrait:right-[2vw] lg:portrait:h-[50vh] pointer-events-none flex items-end justify-center select-none transform-gpu">
 
           {/* Smart Pole Image Container */}
           <div className="relative z-10 h-full flex items-end justify-center">
@@ -620,7 +629,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
               transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
-              className="absolute z-30 bottom-4 left-2 -translate-x-[68%] sm:left-2 sm:-translate-x-full sm:bottom-12 md:bottom-16 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/20 shadow-2xl whitespace-nowrap pointer-events-none"
+              className="absolute z-30 bottom-4 right-[58%] sm:landscape:bottom-12 sm:landscape:left-2 sm:landscape:right-auto sm:landscape:-translate-x-full md:landscape:bottom-16 sm:portrait:bottom-8 sm:portrait:right-[58%] md:portrait:bottom-10 md:portrait:right-[58%] lg:portrait:bottom-12 lg:portrait:right-[58%] flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/20 shadow-2xl whitespace-nowrap pointer-events-none"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] shadow-[0_0_8px_#10b981] animate-pulse" />
               <span className="font-mono text-[8.5px] sm:text-[11px] font-bold tracking-wider sm:tracking-widest text-white uppercase">
@@ -631,16 +640,16 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
         </div>
 
         {/* ============================================================ HERO CONTENT / TYPOGRAPHY / HEADLINE */}
-        <div className="relative z-20 mx-auto w-full max-w-[1550px] px-5 sm:px-10 lg:px-14 pt-[94px] sm:pt-28 md:pt-32 sm:portrait:pt-36 pb-6 sm:pb-16 flex flex-col justify-start sm:justify-center sm:portrait:justify-start h-full pointer-events-none">
+        <div className="relative z-20 mx-auto w-full max-w-[1550px] px-5 sm:px-10 lg:px-14 pt-[92px] sm:pt-28 md:pt-32 portrait:pt-[92px] sm:portrait:pt-[118px] lg:portrait:pt-[132px] pb-6 sm:pb-16 flex flex-col justify-start sm:landscape:justify-center h-full pointer-events-none">
           {/* Main Headline & Value Proposition */}
-          <div className="max-w-full sm:max-w-2xl lg:max-w-3xl sm:portrait:max-w-[82vw] pointer-events-auto py-0 sm:py-8">
+          <div className="max-w-full sm:max-w-2xl lg:max-w-3xl sm:portrait:max-w-[66vw] md:portrait:max-w-[64vw] lg:portrait:max-w-[62vw] pointer-events-auto py-0 sm:py-4 sm:landscape:py-8">
 
             {/* Heritage Badge */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
               transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-xl mb-4 sm:mb-6 max-w-[75vw] sm:max-w-none"
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-xl mb-3.5 sm:mb-6 max-w-[68vw] sm:max-w-none"
             >
               <span className="w-2 h-2 rounded-full bg-[#f4a41d] shrink-0 animate-pulse" />
               <span className="font-display font-semibold text-[10px] sm:text-xs md:text-sm text-amber-300 truncate sm:whitespace-normal">
@@ -649,7 +658,7 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
             </motion.div>
 
             {/* Animated Main Headline (Original Text) */}
-            <h1 className="font-display text-white text-[8vw] sm:text-5xl md:text-[4.2vw] lg:text-[3.75rem] sm:portrait:text-[7.2vw] font-extrabold leading-[1.02] sm:leading-[0.95] tracking-[-0.03em] drop-shadow-2xl">
+            <h1 className="font-display text-white text-[clamp(1.85rem,8.4vw,2.65rem)] sm:text-5xl md:text-[4.2vw] lg:text-[3.75rem] sm:portrait:text-[clamp(2.5rem,6vw,3.85rem)] font-extrabold leading-[1.02] sm:leading-[0.95] tracking-[-0.03em] drop-shadow-2xl">
               <motion.div
                 initial={{ opacity: 0, y: 25 }}
                 animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
@@ -673,9 +682,9 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-3 sm:mt-6 max-w-[92vw] sm:max-w-2xl text-[13.5px] sm:text-lg md:text-xl text-white/95 font-medium leading-[1.48] sm:leading-relaxed drop-shadow-md"
+              className="mt-3 sm:mt-6 max-w-[92vw] sm:max-w-2xl sm:portrait:max-w-[64vw] md:portrait:max-w-[62vw] text-[13.5px] sm:text-lg md:text-xl sm:portrait:text-[1.05rem] md:portrait:text-[1.125rem] text-white/95 font-medium leading-[1.48] sm:leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
             >
-              Make the shift from energy efficiency to complete energy independence â€” our company range of solar street light, architectural smart poles, and off-grid roadway lighting operates <strong className="font-bold text-white underline decoration-[#10B981] decoration-2 underline-offset-4">100% on solar power</strong>, eliminating electricity bills for modern infrastructure.
+              Make the shift from energy efficiency to complete energy independence. Our company range of solar street light, architectural smart poles, and off-grid roadway lighting operates <strong className="font-bold text-white underline decoration-[#10B981] decoration-2 underline-offset-4">100% on solar power</strong>, eliminating electricity bills for modern infrastructure.
             </motion.p>
 
             {/* Action Buttons (Original Text & Responsive Sizing) */}
@@ -683,19 +692,19 @@ export function HeroSolarLight({ isReady = true }: HeroSolarLightProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.85, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-4 sm:mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 w-fit sm:max-w-none"
+              className="mt-4 sm:mt-7 lg:mt-8 flex flex-col sm:landscape:flex-row lg:portrait:flex-row items-start sm:landscape:items-center lg:portrait:items-center gap-2.5 sm:gap-3.5 w-fit max-w-full"
             >
               <a
                 href="#featured-products"
-                className="rounded-full border border-white/35 hover:border-white bg-black/75 hover:bg-black/90 backdrop-blur-md text-white font-bold uppercase tracking-wider sm:tracking-widest px-5 sm:px-8 py-2.5 sm:py-4 text-[10.5px] sm:text-xs shadow-2xl cursor-pointer inline-flex items-center justify-center gap-2 group transition-all text-center whitespace-nowrap"
+                className="rounded-full border border-white/35 hover:border-white bg-black/75 hover:bg-black/90 backdrop-blur-md text-white font-bold uppercase tracking-wider sm:tracking-widest px-5 sm:px-7 lg:px-8 py-2.5 sm:py-3.5 lg:py-4 text-[10.5px] sm:text-xs shadow-2xl cursor-pointer inline-flex items-center justify-center gap-2 group transition-all text-center whitespace-nowrap"
               >
                 <span>Explore Featured Products</span>
-                <span className="transition-transform group-hover:translate-x-1">â†’</span>
+                <span className="transition-transform group-hover:translate-x-1">→</span>
               </a>
 
               <button
                 onClick={openDrawer}
-                className="rounded-full border border-white/30 hover:border-white bg-black/40 hover:bg-black/60 backdrop-blur-md px-5 sm:px-7 py-2.5 sm:py-4 text-[10.5px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-white transition-all cursor-pointer shadow-md text-center whitespace-nowrap"
+                className="rounded-full border border-white/30 hover:border-white bg-black/40 hover:bg-black/60 backdrop-blur-md px-5 sm:px-7 py-2.5 sm:py-3.5 lg:py-4 text-[10.5px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-white transition-all cursor-pointer shadow-md text-center whitespace-nowrap"
               >
                 Get Free Consultation
               </button>

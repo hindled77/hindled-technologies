@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hindled.in/sitemap.xml
+Sitemap: https://www.hindled.in/sitemap.xml

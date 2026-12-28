@@ -82,7 +82,7 @@
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
     max-width: 100%;
-    overscroll-behavior-y: none;
+    scroll-behavior: auto;
   }
 
   body {
@@ -92,6 +92,7 @@
     font-feature-settings: "ss01", "cv11";
     overflow-x: clip;
     max-width: 100%;
+    touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
   }
 

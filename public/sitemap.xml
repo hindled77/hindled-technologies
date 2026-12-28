@@ -1,33 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hindled.in/</loc>
+    <loc>https://www.hindled.in/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://hindled.in/products</loc>
+    <loc>https://www.hindled.in/products</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hindled.in/applications</loc>
+    <loc>https://www.hindled.in/applications</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hindled.in/technology</loc>
+    <loc>https://www.hindled.in/technology</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hindled.in/about</loc>
+    <loc>https://www.hindled.in/about</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hindled.in/contact</loc>
+    <loc>https://www.hindled.in/contact</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hindled.in/products/solar-urban-lighting</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.hindled.in/products/architectural-landscape</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.hindled.in/products/solar-camera-poles</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.hindled.in/products/outdoor-sports-lighting</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.hindled.in/products/industrial-lighting</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.hindled.in/products/hybrid-solar-ac</loc>
+    <priority>0.7</priority>
   </url>
 </urlset>
