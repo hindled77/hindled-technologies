@@ -36,7 +36,7 @@ function ApplicationCard({
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: false, amount: 0.12 }}
       transition={{ duration: 0.65, ease: SMOOTH_EASE }}
-      className={`relative grid grid-cols-1 items-center gap-5 sm:gap-8 lg:gap-10 py-8 sm:py-12 lg:py-16 lg:grid-cols-12 will-change-transform transform-gpu ${
+      className={`relative grid grid-cols-1 items-center gap-5 sm:gap-8 xl:gap-10 py-8 sm:py-12 xl:py-16 xl:grid-cols-12 will-change-transform transform-gpu ${
         i % 2 ? "lg:[&>div:first-child]:order-2" : ""
       }`}
     >
@@ -50,7 +50,7 @@ function ApplicationCard({
       />
 
       {/* Dual Image Box: Luminaire + Project Field Pic */}
-      <div className="lg:col-span-7 min-w-0">
+      <div className="xl:col-span-7 min-w-0">
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <div className="relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-stone border border-ink/10 shadow-sm">
             <motion.img
@@ -80,7 +80,7 @@ function ApplicationCard({
       </div>
 
       {/* Application Details */}
-      <div className="lg:col-span-5 space-y-3 sm:space-y-4 min-w-0">
+      <div className="xl:col-span-5 space-y-3 sm:space-y-4 min-w-0">
         <div className="text-mono text-signal font-bold text-xs">
           {String(i + 1).padStart(2, "0")} · {app.category}
         </div>

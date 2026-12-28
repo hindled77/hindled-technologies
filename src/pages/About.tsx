@@ -211,7 +211,7 @@ export default function AboutPage() {
             transition={{ duration: 0.55, ease: SMOOTH_EASE }}
             className="lg:col-span-5"
           >
-            <div className="text-mono text-ink/50 text-xs uppercase tracking-widest font-bold">Manifesto</div>
+            <div className="text-mono text-ink/55 text-xs sm:text-sm uppercase tracking-widest font-bold">Manifesto</div>
           </motion.div>
           <div className="lg:col-span-7">
             <motion.p
@@ -219,7 +219,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.7, ease: SMOOTH_EASE }}
-              className="text-display text-[1.6rem] sm:text-4xl leading-tight text-ink lg:text-5xl font-bold will-change-transform transform-gpu"
+              className="text-display text-[1.6rem] sm:text-3xl md:text-[2rem] xl:text-5xl leading-tight text-ink font-bold will-change-transform transform-gpu"
             >
               Light is infrastructure. We engineer it like aerospace, every optic, driver, vertical PV module, and
               housing tested against the environments most manufacturers retreat from.
@@ -229,7 +229,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.65, delay: 0.1, ease: SMOOTH_EASE }}
-              className="mt-5 sm:mt-8 max-w-xl text-[15px] sm:text-base leading-relaxed text-ink/75 font-normal will-change-transform transform-gpu"
+              className="mt-5 sm:mt-8 max-w-xl text-[15px] sm:text-lg lg:text-xl leading-relaxed text-ink/75 font-normal will-change-transform transform-gpu"
             >
               From high-performance sports stadiums to off-grid 360° solar smart poles, HINDLED Technologies ships luminaires that perform
               when the lights matter most. Operating 100% without electricity on solar platforms with zero maintenance overheads.

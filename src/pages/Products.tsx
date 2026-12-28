@@ -46,7 +46,7 @@ function CategoryCard({
     >
       <Link
         to={`/products/${app.id}`}
-        className="group relative block aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[20px] sm:rounded-[26px] border border-ink/10 bg-stone shadow-sm transition-all duration-500 hover:border-signal hover:shadow-xl"
+        className="group relative block aspect-[4/3] xl:aspect-[16/11] w-full overflow-hidden rounded-[20px] sm:rounded-[26px] border border-ink/10 bg-stone shadow-sm transition-all duration-500 hover:border-signal hover:shadow-xl"
       >
         {/* Scroll-Parallax Visual Stage */}
         <motion.img
@@ -158,7 +158,7 @@ export default function ProductsPage() {
         </motion.div>
 
         {/* Minimal 6-Category Selection Grid with Scroll Parallax */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-7">
           {solutionApplications.map((app, idx) => (
             <CategoryCard
               key={app.id}
