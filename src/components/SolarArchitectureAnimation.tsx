@@ -92,7 +92,7 @@ function StackingCard({ layer, index, total }: StackingCardProps) {
   return (
     <div
       ref={cardRef}
-      className={`w-full sticky top-[var(--card-top-mobile)] sm:top-[var(--card-top)] ${index === total - 1 ? "pb-2 mb-0" : "h-[66vh] sm:h-[72vh]"}`}
+      className={`w-full sticky top-[var(--card-top-mobile)] sm:top-[var(--card-top)] ${index === total - 1 ? "pb-2 mb-0" : "h-[62vh] sm:h-[72vh] sm:portrait:h-[46vh] lg:portrait:h-[44vh]"}`}
       style={{
         ["--card-top-mobile" as any]: `calc(5.5rem + ${index * 16}px)`,
         ["--card-top" as any]: `calc(5.5rem + ${index * 26}px)`,
@@ -103,15 +103,15 @@ function StackingCard({ layer, index, total }: StackingCardProps) {
         style={{ scale: stackScale, opacity: stackOpacity }}
         className="w-full relative rounded-[28px] sm:rounded-[44px] bg-white border border-ink/10 p-5 sm:p-12 lg:p-14 shadow-[0_-6px_25px_rgba(0,0,0,0.03),_0_25px_60px_rgba(0,0,0,0.08)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.12)] transition-shadow overflow-hidden group origin-top will-change-transform transform-gpu"
       >
-        {/* Lightweight static glow on mobile for 60fps touch scroll; animated bloom on sm+ */}
+        {/* Lightweight static glow on mobile/tablet for smooth touch scroll; animated bloom on desktop */}
         <div
-          className="sm:hidden absolute -right-16 -top-16 w-48 h-48 rounded-full opacity-15 blur-2xl pointer-events-none"
+          className="lg:hidden absolute -right-16 -top-16 w-56 h-56 rounded-full opacity-15 blur-3xl pointer-events-none"
           style={{ background: layer.color }}
         />
         <motion.div
           animate={{ scale: [1, 1.12, 1], opacity: [0.18, 0.28, 0.18] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden sm:block absolute -right-20 -top-20 w-80 h-80 rounded-full blur-[110px] pointer-events-none"
+          className="hidden lg:block absolute -right-20 -top-20 w-80 h-80 rounded-full blur-[110px] pointer-events-none"
           style={{ background: layer.color }}
         />
 

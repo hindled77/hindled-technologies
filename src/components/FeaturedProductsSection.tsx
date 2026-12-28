@@ -177,7 +177,9 @@ export function FeaturedProductsSection() {
   const [inScrollZone, setInScrollZone] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 700px)");
+    // Only use the tall pinned scroll-driven carousel on non-touch desktop screens
+    // so phones and tablets (including iPad Pro) scroll smoothly without getting trapped.
+    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 700px) and (pointer: fine)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setScrollDriven(mq.matches && !reduce.matches);
     update();
@@ -291,7 +293,7 @@ export function FeaturedProductsSection() {
           <button
             onClick={prev}
             aria-label="Previous product"
-            className="hidden sm:flex absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 backdrop-blur-md text-ink hover:text-signal border border-ink/15 shadow-[0_10px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] hover:scale-105 active:scale-95 transition-all items-center justify-center cursor-pointer group"
+            className="hidden sm:flex absolute left-2 lg:-left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 lg:w-14 lg:h-14 rounded-full bg-white/95 backdrop-blur-md text-ink hover:text-signal border border-ink/15 shadow-[0_10px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] hover:scale-105 active:scale-95 transition-all items-center justify-center cursor-pointer group"
           >
             <ChevronLeft className="w-6 h-6 transition-transform group-hover:-translate-x-0.5" />
           </button>
@@ -300,7 +302,7 @@ export function FeaturedProductsSection() {
           <button
             onClick={next}
             aria-label="Next product"
-            className="hidden sm:flex absolute -right-4 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 backdrop-blur-md text-ink hover:text-signal border border-ink/15 shadow-[0_10px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] hover:scale-105 active:scale-95 transition-all items-center justify-center cursor-pointer group"
+            className="hidden sm:flex absolute right-2 lg:-right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 lg:w-14 lg:h-14 rounded-full bg-white/95 backdrop-blur-md text-ink hover:text-signal border border-ink/15 shadow-[0_10px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] hover:scale-105 active:scale-95 transition-all items-center justify-center cursor-pointer group"
           >
             <ChevronRight className="w-6 h-6 transition-transform group-hover:translate-x-0.5" />
           </button>
@@ -337,11 +339,12 @@ export function FeaturedProductsSection() {
                       key={`${prod.slug}-${slideIdx}`}
                       className="w-full shrink-0 p-5 sm:p-10 lg:p-14 relative overflow-hidden group select-none"
                     >
-                      {/* Subtle Ambient Solar Glow */}
+                      {/* Lightweight static glow on mobile/tablet for 60/120fps scroll; animated bloom on desktop */}
+                      <div className="lg:hidden absolute -right-16 -top-16 w-64 h-64 bg-signal/10 rounded-full blur-3xl pointer-events-none" />
                       <motion.div
                         animate={{ scale: [0.95, 1.08, 0.95], opacity: [0.55, 0.9, 0.55] }}
                         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute -right-20 -top-20 w-96 h-96 bg-signal/10 rounded-full blur-[120px] pointer-events-none"
+                        className="hidden lg:block absolute -right-20 -top-20 w-96 h-96 bg-signal/10 rounded-full blur-[120px] pointer-events-none"
                       />
 
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-14 items-center">

@@ -14,9 +14,18 @@ function LenisScrollTriggerSync() {
   });
 
   useEffect(() => {
-    if (lenis) {
+    if (!lenis) return;
+    ScrollTrigger.refresh();
+    const onResize = () => {
+      lenis.resize();
       ScrollTrigger.refresh();
-    }
+    };
+    window.addEventListener("orientationchange", onResize);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("orientationchange", onResize);
+      window.removeEventListener("resize", onResize);
+    };
   }, [lenis]);
 
   return null;
@@ -28,10 +37,10 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       root
       options={{
         lerp: 0.09,
-        duration: 1.2,
         smoothWheel: true,
-        syncTouch: true,
-        touchMultiplier: 1.2,
+        // Keep native 120Hz momentum scrolling on phones & tablets (iPadOS/Android)
+        // while Lenis smooths mouse-wheel & trackpad scrolling seamlessly.
+        syncTouch: false,
         wheelMultiplier: 1,
         anchors: true,
       }}
