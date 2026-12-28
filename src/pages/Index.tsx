@@ -350,7 +350,7 @@ function About() {
             About — The Studio
           </motion.div>
 
-          <h2 className="text-display mt-3 text-[1.9rem] sm:text-4xl md:text-[3.25rem] leading-[1.0] sm:leading-[0.95] tracking-[-0.04em] text-ink font-bold break-words">
+          <h2 className="text-display mt-3 text-[1.9rem] sm:text-4xl lg:text-[2.75rem] xl:text-[3.25rem] leading-[1.0] sm:leading-[0.98] tracking-[-0.04em] text-ink font-bold break-words">
             <Reveal>A studio of</Reveal>
             <Reveal delay={0.1}>engineers,</Reveal>
             <Reveal delay={0.2}>
@@ -364,7 +364,7 @@ function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.65, delay: 0.15 }}
-            className="mt-4 max-w-2xl text-[15px] sm:text-xl md:text-2xl leading-relaxed text-ink/80 font-medium"
+            className="mt-4 max-w-2xl text-[15px] sm:text-lg lg:text-xl xl:text-[22px] leading-relaxed text-ink/80 font-medium"
           >
             HINDLED Technologies is a focused engineering collective specializing in precision outdoor lighting, zero-grid solar infrastructure, and broadcast stadium luminaires. Every instrument is calibrated to a project's geometry, DIALux photometric code, and atmosphere.
           </motion.p>
@@ -383,8 +383,8 @@ function About() {
                 transition={{ delay: 0.1 + i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="min-w-0 will-change-transform transform-gpu"
               >
-                <div className="text-display text-2xl sm:text-4xl text-ink lg:text-5xl font-bold">{s.k}</div>
-                <div className="text-mono mt-1.5 sm:mt-2 text-ink/70 text-[9px] sm:text-xs lg:text-sm font-bold uppercase tracking-wide sm:tracking-wider leading-snug">{s.v}</div>
+                <div className="text-display text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-ink font-bold">{s.k}</div>
+                <div className="text-mono mt-1.5 sm:mt-2 text-ink/70 text-[9px] sm:text-[11px] xl:text-xs font-bold uppercase tracking-wide sm:tracking-wider leading-snug">{s.v}</div>
               </motion.div>
             ))}
           </div>

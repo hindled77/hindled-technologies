@@ -177,7 +177,7 @@ export function FeaturedProductsSection() {
   const [inScrollZone, setInScrollZone] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 700px)");
+    const mq = window.matchMedia("(min-width: 1280px) and (min-height: 700px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setScrollDriven(mq.matches && !reduce.matches);
     update();
@@ -231,7 +231,7 @@ export function FeaturedProductsSection() {
   return (
     <section id="featured-products" className="relative z-10 bg-paper pt-10 pb-20 sm:pb-24 lg:pt-12 lg:pb-28 overflow-x-clip">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 lg:px-10">
-        
+
         {/* Section Header with Scroll Reveal */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -281,186 +281,185 @@ export function FeaturedProductsSection() {
           className="relative"
           style={scrollDriven ? { height: `${enrichedList.length * 60 + 40}vh` } : undefined}
         >
-        {/* Sliding Featured Product Showcase Card Container */}
-        <div
-          className={scrollDriven ? "sticky top-[12vh]" : "relative"}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          {/* Prominent Floating Left Shift Button - Desktop only */}
-          <button
-            onClick={prev}
-            aria-label="Previous product"
-            className="hidden sm:flex absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 backdrop-blur-md text-ink hover:text-signal border border-ink/15 shadow-[0_10px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] hover:scale-105 active:scale-95 transition-all items-center justify-center cursor-pointer group"
+          {/* Sliding Featured Product Showcase Card Container */}
+          <div
+            className={scrollDriven ? "sticky top-[12vh]" : "relative"}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
           >
-            <ChevronLeft className="w-6 h-6 transition-transform group-hover:-translate-x-0.5" />
-          </button>
+            {/* Prominent Floating Left Shift Button - Desktop only */}
+            <button
+              onClick={prev}
+              aria-label="Previous product"
+              className="hidden sm:flex absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 backdrop-blur-md text-ink hover:text-signal border border-ink/15 shadow-[0_10px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] hover:scale-105 active:scale-95 transition-all items-center justify-center cursor-pointer group"
+            >
+              <ChevronLeft className="w-6 h-6 transition-transform group-hover:-translate-x-0.5" />
+            </button>
 
-          {/* Prominent Floating Right Shift Button - Desktop only */}
-          <button
-            onClick={next}
-            aria-label="Next product"
-            className="hidden sm:flex absolute -right-4 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 backdrop-blur-md text-ink hover:text-signal border border-ink/15 shadow-[0_10px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] hover:scale-105 active:scale-95 transition-all items-center justify-center cursor-pointer group"
-          >
-            <ChevronRight className="w-6 h-6 transition-transform group-hover:translate-x-0.5" />
-          </button>
+            {/* Prominent Floating Right Shift Button - Desktop only */}
+            <button
+              onClick={next}
+              aria-label="Next product"
+              className="hidden sm:flex absolute -right-4 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 backdrop-blur-md text-ink hover:text-signal border border-ink/15 shadow-[0_10px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] hover:scale-105 active:scale-95 transition-all items-center justify-center cursor-pointer group"
+            >
+              <ChevronRight className="w-6 h-6 transition-transform group-hover:translate-x-0.5" />
+            </button>
 
-          {/* Master Card Frame with Masked Track & Pinned Controls */}
-          <div className="w-full overflow-hidden rounded-[28px] sm:rounded-[44px] bg-white border border-ink/10 shadow-lg sm:shadow-xl hover:shadow-2xl transition-shadow">
-            
-            {/* Sliding Horizontal Viewport */}
-            <div className="w-full overflow-hidden">
-              <motion.div
-                className="flex w-full items-stretch"
-                animate={{ x: `-${activeSlide * 100}%` }}
-                onAnimationComplete={handleAnimationComplete}
-                transition={
-                  transitionEnabled
-                    ? { duration: 0.7, ease: [0.25, 1, 0.5, 1] }
-                    : { duration: 0 }
-                }
-              >
-                {slides.map((prod, slideIdx) => {
-                  const highlights = productHighlights[prod.slug] || {
-                    badge1: "100% Without Electricity",
-                    badge2: `${prod.series} Series`,
-                    icon1: Sun,
-                    title1: "High Performance Optics",
-                    desc1: "Engineered with precision LED drivers and ultra-high efficiency luminous flux.",
-                    icon2: ShieldCheck,
-                    title2: "Industrial Grade Build",
-                    desc2: "Corrosion-resistant housing rated for harsh outdoor environments.",
-                  };
+            {/* Master Card Frame with Masked Track & Pinned Controls */}
+            <div className="w-full overflow-hidden rounded-[28px] sm:rounded-[44px] bg-white border border-ink/10 shadow-lg sm:shadow-xl hover:shadow-2xl transition-shadow">
 
-                  return (
-                    <div
-                      key={`${prod.slug}-${slideIdx}`}
-                      className="w-full shrink-0 p-5 sm:p-10 lg:p-14 relative overflow-hidden group select-none"
-                    >
-                      {/* Subtle Ambient Solar Glow */}
-                      <motion.div
-                        animate={{ scale: [0.95, 1.08, 0.95], opacity: [0.55, 0.9, 0.55] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute -right-20 -top-20 w-96 h-96 bg-signal/10 rounded-full blur-[120px] pointer-events-none"
-                      />
+              {/* Sliding Horizontal Viewport */}
+              <div className="w-full overflow-hidden">
+                <motion.div
+                  className="flex w-full items-stretch"
+                  animate={{ x: `-${activeSlide * 100}%` }}
+                  onAnimationComplete={handleAnimationComplete}
+                  transition={
+                    transitionEnabled
+                      ? { duration: 0.7, ease: [0.25, 1, 0.5, 1] }
+                      : { duration: 0 }
+                  }
+                >
+                  {slides.map((prod, slideIdx) => {
+                    const highlights = productHighlights[prod.slug] || {
+                      badge1: "100% Without Electricity",
+                      badge2: `${prod.series} Series`,
+                      icon1: Sun,
+                      title1: "High Performance Optics",
+                      desc1: "Engineered with precision LED drivers and ultra-high efficiency luminous flux.",
+                      icon2: ShieldCheck,
+                      title2: "Industrial Grade Build",
+                      desc2: "Corrosion-resistant housing rated for harsh outdoor environments.",
+                    };
 
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-14 items-center">
-                        
-                        {/* Left Image Showcase - Clean Floating Hero */}
-                        <div className="lg:col-span-6 relative w-full flex items-center justify-center py-2 sm:py-8 lg:py-12 min-h-0 sm:min-h-[380px]">
-                          <motion.img
-                            animate={{ y: [0, -7, 0], scale: [1, 1.02, 1] }}
-                            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                            src={prod.image}
-                            alt={prod.name}
-                            className="max-h-[220px] sm:max-h-[400px] lg:max-h-[440px] max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-700 drop-shadow-[0_12px_24px_rgba(0,0,0,0.1)] sm:drop-shadow-[0_20px_35px_rgba(0,0,0,0.12)] pointer-events-none"
-                          />
-                        </div>
+                    return (
+                      <div
+                        key={`${prod.slug}-${slideIdx}`}
+                        className="w-full shrink-0 p-5 sm:p-8 lg:p-12 relative overflow-hidden group select-none"
+                      >
+                        {/* Subtle Ambient Solar Glow */}
+                        <motion.div
+                          animate={{ scale: [0.95, 1.08, 0.95], opacity: [0.55, 0.9, 0.55] }}
+                          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                          className="absolute -right-20 -top-20 w-96 h-96 bg-signal/10 rounded-full blur-[120px] pointer-events-none"
+                        />
 
-                        {/* Right Story & Product Details */}
-                        <div className="lg:col-span-6 space-y-4 sm:space-y-6">
-                          <div>
-                            <h3 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-tight">
-                              {prod.name}
-                            </h3>
-                            <p className="text-[11px] sm:text-xs lg:text-sm font-mono text-signal font-bold mt-1.5 uppercase tracking-wider">
-                              {prod.tagline}
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+
+                          {/* Left Image Showcase - Clean Floating Hero */}
+                          <div className="lg:col-span-5 relative w-full flex items-center justify-center py-2 sm:py-6 lg:py-10 min-h-0 sm:min-h-[340px]">
+                            <motion.img
+                              animate={{ y: [0, -7, 0], scale: [1, 1.02, 1] }}
+                              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                              src={prod.image}
+                              alt={prod.name}
+                              className="max-h-[220px] sm:max-h-[400px] lg:max-h-[440px] max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-700 drop-shadow-[0_12px_24px_rgba(0,0,0,0.1)] sm:drop-shadow-[0_20px_35px_rgba(0,0,0,0.12)] pointer-events-none"
+                            />
+                          </div>
+
+                          {/* Right Story & Product Details */}
+                          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+                            <div>
+                              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem] font-bold text-ink tracking-tight leading-tight">
+                                {prod.name}
+                              </h3>
+                              <p className="text-[11px] sm:text-xs font-mono text-signal font-bold mt-1.5 uppercase tracking-wider">
+                                {prod.tagline}
+                              </p>
+                            </div>
+
+                            <p className="text-sm sm:text-[15px] lg:text-base text-ink/85 leading-relaxed font-normal sm:font-medium">
+                              {prod.description}
                             </p>
-                          </div>
 
-                          <p className="text-sm sm:text-base lg:text-lg text-ink/85 leading-relaxed font-normal sm:font-medium">
-                            {prod.description}
-                          </p>
+                            {/* Clean Minimal Architectural Highlights - Hidden on mobile per request */}
+                            <div className="hidden sm:grid pt-3 pb-3 border-y border-ink/10 grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
+                              <div className="flex items-start gap-2.5">
+                                <div className="w-8 h-8 rounded-xl bg-signal/10 flex items-center justify-center text-signal shrink-0 mt-0.5">
+                                  <highlights.icon1 className="w-4 h-4" />
+                                </div>
+                                <div>
+                                  <div className="font-display text-sm lg:text-[15px] font-bold text-ink">{highlights.title1}</div>
+                                  <p className="text-xs sm:text-sm text-ink/80 leading-relaxed font-medium mt-1">{highlights.desc1}</p>
+                                </div>
+                              </div>
 
-                          {/* Clean Minimal Architectural Highlights - Hidden on mobile per request */}
-                          <div className="hidden sm:grid pt-3 pb-3 border-y border-ink/10 grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div className="flex items-start gap-3">
-                              <div className="w-8 h-8 rounded-xl bg-signal/10 flex items-center justify-center text-signal shrink-0 mt-0.5">
-                                <highlights.icon1 className="w-4 h-4" />
-                              </div>
-                              <div>
-                                <div className="font-display text-base font-bold text-ink">{highlights.title1}</div>
-                                <p className="text-sm sm:text-base text-ink/85 leading-relaxed font-medium mt-1">{highlights.desc1}</p>
-                              </div>
-                            </div>
-
-                            <div className="flex items-start gap-3">
-                              <div className="w-8 h-8 rounded-xl bg-signal/10 flex items-center justify-center text-signal shrink-0 mt-0.5">
-                                <highlights.icon2 className="w-4 h-4" />
-                              </div>
-                              <div>
-                                <div className="font-display text-base font-bold text-ink">{highlights.title2}</div>
-                                <p className="text-sm sm:text-base text-ink/85 leading-relaxed font-medium mt-1">{highlights.desc2}</p>
+                              <div className="flex items-start gap-2.5">
+                                <div className="w-8 h-8 rounded-xl bg-signal/10 flex items-center justify-center text-signal shrink-0 mt-0.5">
+                                  <highlights.icon2 className="w-4 h-4" />
+                                </div>
+                                <div>
+                                  <div className="font-display text-sm lg:text-[15px] font-bold text-ink">{highlights.title2}</div>
+                                  <p className="text-xs sm:text-sm text-ink/80 leading-relaxed font-medium mt-1">{highlights.desc2}</p>
+                                </div>
                               </div>
                             </div>
+
+                            {/* Action Buttons */}
+                            <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
+                              <button
+                                onClick={() => setSelectedProduct(prod)}
+                                className="w-full sm:w-auto justify-center whitespace-nowrap rounded-full bg-ink hover:bg-signal px-5 sm:px-6 py-3 sm:py-3.5 text-xs font-bold uppercase tracking-widest text-white transition-all cursor-pointer shadow-lg inline-flex items-center gap-2"
+                              >
+                                Inspect Specifications
+                                <ArrowRight className="w-4 h-4" />
+                              </button>
+                              <button
+                                onClick={openDrawer}
+                                className="w-full sm:w-auto justify-center whitespace-nowrap rounded-full border border-ink/20 hover:border-signal bg-white px-5 sm:px-6 py-3 sm:py-3.5 text-xs font-bold uppercase tracking-widest text-ink hover:text-signal transition-all cursor-pointer shadow-sm inline-flex items-center"
+                              >
+                                Consult Engineering
+                              </button>
+                            </div>
                           </div>
 
-                          {/* Action Buttons */}
-                          <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4">
-                            <button
-                              onClick={() => setSelectedProduct(prod)}
-                              className="w-full sm:w-auto justify-center rounded-full bg-ink hover:bg-signal px-6 sm:px-8 py-3 sm:py-3.5 text-xs font-bold uppercase tracking-widest text-white transition-all cursor-pointer shadow-lg inline-flex items-center gap-2"
-                            >
-                              Inspect Specifications
-                              <ArrowRight className="w-4 h-4" />
-                            </button>
-                            <button
-                              onClick={openDrawer}
-                              className="w-full sm:w-auto justify-center rounded-full border border-ink/20 hover:border-signal bg-white px-5 sm:px-6 py-3 sm:py-3.5 text-xs font-bold uppercase tracking-widest text-ink hover:text-signal transition-all cursor-pointer shadow-sm inline-flex items-center"
-                            >
-                              Consult Engineering
-                            </button>
-                          </div>
                         </div>
-
                       </div>
-                    </div>
-                  );
-                })}
-              </motion.div>
-            </div>
-
-            {/* Pinned Bottom Slide Controls Bar */}
-            <div className="px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5 flex items-center justify-between border-t border-ink/10 bg-white">
-              <div className="text-mono text-xs font-bold text-ink/40 tracking-widest">
-                0{realIndex + 1} <span className="text-ink/20">/</span> 0{enrichedList.length}
+                    );
+                  })}
+                </motion.div>
               </div>
 
-              {/* Indicator Dots */}
-              <div className="flex items-center gap-2">
-                {enrichedList.map((_, dotIdx) => (
+              {/* Pinned Bottom Slide Controls Bar */}
+              <div className="px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5 flex items-center justify-between border-t border-ink/10 bg-white">
+                <div className="text-mono text-xs font-bold text-ink/40 tracking-widest">
+                  0{realIndex + 1} <span className="text-ink/20">/</span> 0{enrichedList.length}
+                </div>
+
+                {/* Indicator Dots */}
+                <div className="flex items-center gap-2">
+                  {enrichedList.map((_, dotIdx) => (
+                    <button
+                      key={dotIdx}
+                      onClick={() => goToSlide(dotIdx)}
+                      aria-label={`Go to slide ${dotIdx + 1}`}
+                      className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${dotIdx === realIndex ? "w-8 bg-signal" : "w-2 bg-ink/20 hover:bg-ink/40"
+                        }`}
+                    />
+                  ))}
+                </div>
+
+                {/* Next / Prev Chevrons */}
+                <div className="flex items-center gap-2">
                   <button
-                    key={dotIdx}
-                    onClick={() => goToSlide(dotIdx)}
-                    aria-label={`Go to slide ${dotIdx + 1}`}
-                    className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${
-                      dotIdx === realIndex ? "w-8 bg-signal" : "w-2 bg-ink/20 hover:bg-ink/40"
-                    }`}
-                  />
-                ))}
+                    onClick={prev}
+                    aria-label="Previous product"
+                    className="w-9 h-9 rounded-full border border-ink/10 flex items-center justify-center text-ink/60 hover:text-ink hover:bg-ink/5 transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={next}
+                    aria-label="Next product"
+                    className="w-9 h-9 rounded-full border border-ink/10 flex items-center justify-center text-ink/60 hover:text-ink hover:bg-ink/5 transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
-              {/* Next / Prev Chevrons */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={prev}
-                  aria-label="Previous product"
-                  className="w-9 h-9 rounded-full border border-ink/10 flex items-center justify-center text-ink/60 hover:text-ink hover:bg-ink/5 transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={next}
-                  aria-label="Next product"
-                  className="w-9 h-9 rounded-full border border-ink/10 flex items-center justify-center text-ink/60 hover:text-ink hover:bg-ink/5 transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
             </div>
-
           </div>
-        </div>
         </div>
 
       </div>
